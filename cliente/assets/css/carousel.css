@@ -1,0 +1,61 @@
+/* =========================================================
+   HERO CAROUSEL - ANCHO COMPLETO
+   ========================================================= */
+
+.hero-carousel {
+    width: 100%;
+    max-width: 100vw;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+
+/* =========================================================
+   CAROUSEL
+   ========================================================= */
+/* IMAGENES */
+
+.hero-img {
+    height: 100vh;
+    object-fit: cover;
+    filter: brightness(.55);
+}
+
+/* CONTENIDO */
+
+.custom-caption {
+    bottom: 18%;
+    left: 8%;
+    right: auto;
+    text-align: left;
+    max-width: 650px;
+}
+
+
+/* TITULOS */
+#hero-carousel .carousel-inner {
+    width: 100%;
+}
+
+#hero-carousel .carousel-item {
+    height: 500px;
+}
+
+#hero-carousel .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-carousel .carousel-item {
+    height: clamp(300px, 40vw, 550px);
+}
+
+.hero-carousel .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
