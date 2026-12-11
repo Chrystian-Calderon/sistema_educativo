@@ -11,7 +11,7 @@ ob_start();
 <div class="container-fluid py-3 ayuda-page">
     <div class="page-head mb-4">
         <h3><i class="fas fa-question-circle me-2"></i>Centro de Ayuda</h3>
-        <p class="text-muted mb-0">Guía completa del sistema administrativo del Oratorio Litúrgico</p>
+        <p class="text-muted mb-0">Guía completa del sistema administrativo del Sistema Educativo</p>
     </div>
 
     <!-- NAVEGACIÓN POR SECCIONES -->
@@ -25,7 +25,6 @@ ob_start();
         <li><a class="nav-link" data-target="personas">Personas</a></li>
         <li><a class="nav-link" data-target="roles">Roles</a></li>
         <li><a class="nav-link" data-target="universidades">Universidades</a></li>
-        <li><a class="nav-link" data-target="sacramentos">Sacramentos</a></li>
         <li><a class="nav-link" data-target="paneles">Paneles</a></li>
         <li><a class="nav-link" data-target="reportes">Reportes</a></li>
         <li><a class="nav-link" data-target="sugerencias">Sugerencias y Contacto</a></li>
@@ -37,7 +36,7 @@ ob_start();
     <div class="ayuda-seccion active" id="sec-general">
         <div class="section-card">
             <h5><i class="fas fa-info-circle"></i> ¿Qué es este sistema?</h5>
-            <p>El <strong>Sistema de Gestión del Oratorio Litúrgico</strong> es una plataforma web administrativa diseñada para gestionar eventos, actividades, inscripciones, asistencias, pagos, personas, sacramentos y reportes de un oratorio religioso.</p>
+            <p>El <strong>Sistema Educativo</strong> es una plataforma web administrativa diseñada para gestionar eventos, actividades, inscripciones, asistencias, pagos, personas y reportes de una institución educativa.</p>
         </div>
 
         <div class="section-card">
@@ -48,7 +47,6 @@ ob_start();
                 <a href="<?= url('/actividades') ?>" class="atajo-card"><i class="fas fa-tasks"></i><h6>Actividades</h6><p>Gestionar actividades</p></a>
                 <a href="<?= url('/inscripcion') ?>" class="atajo-card"><i class="fas fa-clipboard-list"></i><h6>Inscripciones</h6><p>Inscribir participantes</p></a>
                 <a href="<?= url('/personas') ?>" class="atajo-card"><i class="fas fa-id-card"></i><h6>Personas</h6><p>Administrar personas</p></a>
-                <a href="<?= url('/sacramentos') ?>" class="atajo-card"><i class="fas fa-church"></i><h6>Sacramentos</h6><p>Formación sacramental</p></a>
                 <a href="<?= url('/reportes/eventos') ?>" class="atajo-card"><i class="fas fa-file-invoice"></i><h6>Reportes</h6><p>Generar reportes</p></a>
             </div>
         </div>
@@ -102,7 +100,7 @@ ob_start();
     <div class="ayuda-seccion" id="sec-eventos">
         <div class="section-card">
             <h5><i class="fas fa-calendar-days"></i> Gestión de Eventos</h5>
-            <p>Los eventos representan las actividades principales del oratorio: retiros, convenciones, actividades parroquiales, etc.</p>
+            <p>Los eventos representan las actividades principales de la institución: talleres, charlas, convenciones académicas, etc.</p>
         </div>
         <div class="section-card">
             <h5><i class="fas fa-list"></i> Listar Eventos</h5>
@@ -187,7 +185,7 @@ ob_start();
     <div class="ayuda-seccion" id="sec-asistencias">
         <div class="section-card">
             <h5><i class="fas fa-user-check"></i> Gestión de Asistencias</h5>
-            <p>Registre y administre la asistencia de los participantes a las actividades del oratorio.</p>
+            <p>Registre y administre la asistencia de los participantes a las actividades del sistema.</p>
         </div>
         <div class="section-card">
             <h5><i class="fas fa-list"></i> Registrar Asistencia por Actividad</h5>
@@ -210,7 +208,7 @@ ob_start();
     <div class="ayuda-seccion" id="sec-personas">
         <div class="section-card">
             <h5><i class="fas fa-id-card"></i> Gestión de Personas</h5>
-            <p>Administre el registro de personas que interactúan con el oratorio: participantes, docentes, voluntarios, etc.</p>
+            <p>Administre el registro de personas que interactúan con el sistema: estudiantes, docentes, voluntarios, etc.</p>
         </div>
         <div class="section-card">
             <h5><i class="fas fa-list"></i> Listar Personas</h5>
@@ -259,7 +257,7 @@ ob_start();
                 <li><strong>Estudiante</strong>: Acceso limitado. Puede inscribirse en actividades y ver su información.</li>
                 <li><strong>Docente</strong>: Puede gestionar actividades y ver asistencias de sus cursos.</li>
                 <li><strong>Voluntario</strong>: Acceso básico para participación en eventos.</li>
-                <li><strong>Sacerdote</strong>: Acceso para gestión de sacramentos y eventos litúrgicos.</li>
+                <li><strong>Sacerdote</strong>: Acceso básico para gestión de eventos institucionales.</li>
                 <li><strong>Externo</strong>: Acceso mínimo para consultas generales.</li>
             </ul>
         </div>
@@ -282,7 +280,7 @@ ob_start();
     <div class="ayuda-seccion" id="sec-universidades">
         <div class="section-card">
             <h5><i class="fas fa-university"></i> Gestión de Universidades</h5>
-            <p>Administre las universidades asociadas al oratorio. Las universidades se vinculan a las personas como parte de su información académica.</p>
+            <p>Administre las universidades asociadas al sistema. Las universidades se vinculan a las personas como parte de su información académica.</p>
         </div>
         <div class="section-card">
             <h5><i class="fas fa-list"></i> Listar Universidades</h5>
@@ -301,43 +299,6 @@ ob_start();
                 <li><strong>Correo</strong>: Correo electrónico.</li>
                 <li><strong>Sitio web</strong>: Página web de la universidad.</li>
                 <li><strong>Estado *</strong>: Activo o Inactivo.</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- ========== SACRAMENTOS ========== -->
-    <div class="ayuda-seccion" id="sec-sacramentos">
-        <div class="section-card">
-            <h5><i class="fas fa-church"></i> Gestión de Sacramentos</h5>
-            <p>Administre las inscripciones de formación sacramental: Bautizo, Primera Comunión, Confirmación, Matrimonio, Penitencia y Unción de los Enfermos.</p>
-        </div>
-        <div class="section-card">
-            <h5><i class="fas fa-list"></i> Listar Sacramentos</h5>
-            <div class="paso"><span class="paso-num">1</span><span class="paso-text">Acceda a <strong>Sacramentos</strong> en el menú lateral.</span></div>
-            <div class="paso"><span class="paso-num">2</span><span class="paso-text">Filtre por nombre del solicitante.</span></div>
-            <div class="paso"><span class="paso-num">3</span><span class="paso-text">Cree un nuevo registro con <strong>"Nueva Inscripción"</strong>.</span></div>
-        </div>
-        <div class="section-card">
-            <h5><i class="fas fa-plus-circle"></i> Crear / Editar Registro</h5>
-            <ul>
-                <li><strong>Sacramento *</strong>: Bautizo, Primera Comunión, Confirmación, Matrimonio, Penitencia o Unción de los Enfermos.</li>
-                <li><strong>Nombre solicitante *</strong>: Nombre completo del solicitante.</li>
-                <li><strong>Fecha de nacimiento *</strong>: Fecha de nacimiento del solicitante.</li>
-                <li><strong>Lugar de nacimiento *</strong>: Ciudad de nacimiento.</li>
-                <li><strong>Teléfono *</strong>: Número de teléfono.</li>
-                <li><strong>Email *</strong>: Correo electrónico.</li>
-                <li><strong>Nombre del padre *</strong>: Nombre del padre (obligatorio).</li>
-                <li><strong>Nombre de la madre *</strong>: Nombre de la madre (obligatorio).</li>
-                <li><strong>Nombre del padrino</strong>: Padrino (opcional, para bautizo/confirmación).</li>
-                <li><strong>Nombre de la madrina</strong>: Madrina (opcional, para bautizo/confirmación).</li>
-            </ul>
-        </div>
-        <div class="section-card">
-            <h5><i class="fas fa-exclamation-triangle"></i> Notas Importantes</h5>
-            <ul>
-                <li>Para <strong>Bautizo</strong><strong></strong>, es obligatorio completar los datos del padre y la madre.</li>
-                <li>Para <strong>Matrimonio</strong>, se recomienda incluir padrino y madrina.</li>
-                <li>Los sacramentos no se pueden eliminar si ya tienen un certificado generado.</li>
             </ul>
         </div>
     </div>
@@ -393,7 +354,6 @@ ob_start();
                 <li><strong>Reporte de Eventos</strong>: Lista completa de eventos con filtros por estado.</li>
                 <li><strong>Reporte de Actividades</strong>: Actividades con filtros por evento, estado y fechas.</li>
                 <li><strong>Reporte de Participantes</strong>: Personas inscritas con filtros por actividad y estado.</li>
-                <li><strong>Reporte de Formación Sacramental</strong>: Registros de sacramentos con filtro por tipo.</li>
                 <li><strong>Reporte de Asistencias</strong>: Registro de asistencias con filtros por actividad.</li>
                 <li><strong>Reporte de Pagos</strong>: Pagos con filtros por estado y método de pago.</li>
             </ul>
@@ -581,7 +541,7 @@ ob_start();
             <div class="contacto-card">
                 <div class="icono bg-primary"><i class="fas fa-envelope"></i></div>
                 <h6>Correo Electrónico</h6>
-                <p>soporte@oratorio-liturgico.com</p>
+                <p>soporte@sistemaeducativo.org</p>
                 <small class="text-muted">Respuesta en 24-48 horas</small>
             </div>
             <div class="contacto-card">
@@ -593,7 +553,7 @@ ob_start();
             <div class="contacto-card">
                 <div class="icono bg-info"><i class="fas fa-map-marker-alt"></i></div>
                 <h6>Ubicación</h6>
-                <p>Oratorio Litúrgico</p>
+                <p>Sistema Educativo</p>
                 <small class="text-muted">Santa Cruz, Bolivia</small>
             </div>
             <div class="contacto-card">

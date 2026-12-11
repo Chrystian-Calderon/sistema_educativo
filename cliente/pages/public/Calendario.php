@@ -16,7 +16,7 @@ $pageStyles = [
 ];
 ?>
 <div class="container">
-    <h1 class="section-title">Calendario de Actividades 2026 - Oratorio y Liturgia</h1>
+    <h1 class="section-title">Calendario de Actividades 2026 - Sistema Educativo</h1>
 
     <div class="calendar-section">
         <div class="calendar-header">

@@ -1,6 +1,6 @@
-# Oratorio Liturgia
+# Sistema Educativo
 
-Sistema de gestión para el Oratorio — eventos, inscripciones, personas, actividades, asistencias, sacramentos y reportes.
+Sistema de gestión educativa — eventos, actividades, inscripciones, personas, asistencias, pagos y reportes para instituciones educativas.
 
 ---
 
@@ -18,17 +18,17 @@ Sistema de gestión para el Oratorio — eventos, inscripciones, personas, activ
 ```bash
 # 1. Clonar el repositorio
 git clone <url>
-cd Oratorio_Liturgia
+cd sistema_educativo
 
 # 2. Configurar base de datos
 cp .env.example .env
 # Editar .env con tus credenciales de MySQL
 
 # 3. Importar schema
-mysql -u root -p oratorio < oratorio.sql
+mysql -u root -p < oratorio.sql
 
 # 4. Configurar servidor web (Apache con mod_rewrite)
-# La carpeta raíz del vhost debe apuntar a Oratorio_Liturgia/
+# La carpeta raíz del vhost debe apuntar a sistema_educativo/
 ```
 
 ### Variables de entorno (`.env`)
@@ -92,17 +92,17 @@ index.php → bootstrap.php → router.php → {controller} → {view} → Admin
 ## Estructura del proyecto
 
 ```
-Oratorio_Liturgia/
+sistema_educativo/
 ├── index.php                    # Front controller
 ├── bootstrap.php                # Helpers: appPath(), url(), env()
 ├── .env / .env.example          # Configuración de entorno
 ├── .htaccess                    # Apache mod_rewrite
-├── docker-compose.yml           # MySQL 8.4
+├── docker-compose.yml           # MariaDB
 ├── oratorio.sql                 # Schema de base de datos
 │
 ├── cliente/                     # FRONTEND
 │   ├── assets/
-│   │   ├── css/                 # 31 hojas de estilo (una por página/módulo)
+│   │   ├── css/                 # Hojas de estilo (una por página/módulo)
 │   │   ├── js/                  # Scripts: navbar, carousel, Dashboard, notificaciones
 │   │   └── img/                 # Imágenes estáticas + carousel
 │   │
@@ -119,17 +119,16 @@ Oratorio_Liturgia/
 │   │
 │   └── pages/                   # Páginas por rol
 │       ├── admin/               # 20+ páginas admin (Dashboard, CRUD, Reportes, Paneles)
-│       │   ├── reportes/        # 6 vistas de reportes
+│       │   ├── reportes/        # 5 vistas de reportes
 │       │   ├── actividades/     # index.php + form.php
 │       │   ├── eventos/         # index.php + form.php
 │       │   ├── inscripcion/     # index.php + form.php
 │       │   ├── personas/        # index.php + form.php
 │       │   ├── roles/           # index.php + form.php
-│       │   ├── universidades/   # index.php + form.php
-│       │   └── sacramentos/     # index.php + form.php
+│       │   └── universidades/   # index.php + form.php
 │       ├── private/             # Páginas autenticadas
 │       │   └── IniciarSesion.php
-│       └── public/              # 14 páginas públicas
+│       └── public/              # Páginas públicas
 │           ├── PaginaInicio.php
 │           ├── Ver_Actividades.php
 │           ├── Ver_Eventos.php
@@ -150,22 +149,17 @@ Oratorio_Liturgia/
     ├── personas/                # CRUD: listar, guardar, actualizar, eliminar, formulario
     ├── roles/                   # CRUD: listar, guardar, actualizar, eliminar, formulario
     ├── universidades/           # CRUD: listar, guardar, actualizar, eliminar, formulario
-    ├── sacramentos/             # CRUD: listar, guardar, actualizar, eliminar, formulario
     ├── inscripcion/             # listar, actualizar, eliminar, formulario, registrar
     ├── pagos/                   # guardar
     ├── panel/                   # Endpoints JSON para gráficos (actividades, eventos)
-    ├── reportes/                # 6 endpoints JSON (eventos, actividades, participantes, sacramentos, asistencias, pagos)
+    ├── reportes/                # 5 endpoints JSON (eventos, actividades, participantes, asistencias, pagos)
     ├── carousel/                # listar, actualizar, guardar-imagen, eliminar-imagen
     ├── perfil/                  # actualizar
     │
     ├── validar_login.php        # Login público → session
     ├── validar_IniciarSesion.php # Login admin (solo Administrativo)
     ├── validar_inscripcion.php   # POST inscripción pública
-    ├── validar_actividades.php   # Form admin actividades (legacy)
-    ├── validar_asistencias.php   # Form admin asistencias (legacy)
     ├── validar_pagos.php         # Form admin pagos (legacy)
-    ├── validar_personas.php      # Form admin personas (legacy)
-    ├── validar_usuarios_sistema.php # Form admin usuarios (legacy)
     ├── registrar_usuario.php     # Registro público
     ├── recuperar.php             # Recuperar contraseña
     ├── reset.php                 # Reset contraseña
@@ -193,13 +187,12 @@ Oratorio_Liturgia/
 | `/personas` | Personas | CRUD completo de personas |
 | `/roles` | Roles | CRUD de roles del sistema |
 | `/universidades` | Universidades | CRUD de universidades |
-| `/sacramentos` | Sacramentos | CRUD de formularios de sacramentos |
 | `/asistencias` | Asistencias | Control de asistencia |
 | `/pagos` | Pagos | Gestión de pagos |
 | `/mis-eventos` | Mis Eventos | Eventos del usuario actual |
-| `/reportes/*` | Reportes | 6 vistas: eventos, actividades, participantes, sacramentos, asistencias, pagos |
+| `/reportes/*` | Reportes | 5 vistas: eventos, actividades, participantes, asistencias, pagos |
 | `/perfil` | Perfil | Editar perfil del usuario |
-| `/ayuda` | Ayuda | Centro de ayuda con 14 secciones |
+| `/ayuda` | Ayuda | Centro de ayuda con secciones guiadas |
 
 ### Públicas (no requieren login)
 
@@ -215,7 +208,7 @@ Oratorio_Liturgia/
 | `/nosotros` | Acerca de nosotros |
 | `/contacto` | Contacto |
 | `/calendario` | Calendario |
-| `/participar` | Participar |
+| `/noticias` | Noticias |
 | `/login` | Login público |
 | `/registrarse` | Registro de usuario |
 | `/recuperar-password` | Recuperar contraseña |
@@ -288,12 +281,11 @@ Tablas principales:
 |---|---|
 | `personas` | Usuarios del sistema (nombres, apellidos, ci, correo, tipo_persona) |
 | `usuarios_sistema` | Roles y permisos |
-| `eventos` | Eventos del oratorio |
+| `eventos` | Eventos de la institución |
 | `actividades` | Actividades de cada evento (FK → eventos) |
 | `inscripcion` | Inscripciones de personas a actividades |
 | `asistencias` | Control de asistencia |
 | `universidades` | Universidades asociadas |
-| `formulario_sacramentos` | Formularios de sacramentos |
 
 ---
 

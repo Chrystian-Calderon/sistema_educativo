@@ -47,13 +47,13 @@ $diasSeleccionados = $esEdicion && !empty($actividad['dias_semana'])
             <label for="nombre_actividad" class="form-label">Nombre de la Actividad<span class="required-star">*</span></label>
             <input type="text" class="form-control" id="nombre_actividad" required
                    value="<?= $esEdicion ? htmlspecialchars($actividad['nombre_actividad']) : '' ?>"
-                   placeholder="Ej: Primera Comunión">
+                   placeholder="Ej: Taller de Matemáticas">
           </div>
           <div class="col-md-6 mb-3">
             <label for="tipo_actividad" class="form-label">Tipo de Actividad</label>
             <input type="text" class="form-control" id="tipo_actividad"
                    value="<?= $esEdicion ? htmlspecialchars($actividad['tipo_actividad'] ?? '') : '' ?>"
-                   placeholder="Ej: Sacramento, Retiro, Formación...">
+                   placeholder="Ej: Taller, Charla, Formación...">
           </div>
         </div>
 

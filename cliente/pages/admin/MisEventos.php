@@ -832,7 +832,6 @@ $ultimasPersonas = $conexion->query($sql);
         <ul class="submenu list-unstyled">
           <li><a href="#"><i class="fas fa-calendar-check me-2"></i> Eventos</a></li>
           <li><a href="#"><i class="fas fa-tasks me-2"></i> Actividades</a></li>
-          <li><a href="#"><i class="fas fa-church me-2"></i> Formación Sacramental</a></li>
           <li><a href="#"><i class="fas fa-user-plus me-2"></i> Inscripciones</a></li>
           <li><a href="#"><i class="fas fa-clipboard-check me-2"></i> Asistencias</a></li>
           <li><a href="#"><i class="fas fa-money-check-alt me-2"></i> Pagos</a></li>
@@ -849,7 +848,6 @@ $ultimasPersonas = $conexion->query($sql);
           <li><a href="#"><i class="fas fa-calendar-days me-2"></i> Reporte de Eventos</a></li>
           <li><a href="#"><i class="fas fa-clipboard-list me-2"></i> Reporte de Actividades</a></li>
           <li><a href="#"><i class="fas fa-users-viewfinder me-2"></i> Reporte de Participantes</a></li>
-          <li><a href="#"><i class="fas fa-place-of-worship me-2"></i> Reporte de Formación Sacramental</a></li>
           <li><a href="#"><i class="fas fa-square-check me-2"></i> Reporte de Asistencias</a></li>
           <li><a href="#"><i class="fas fa-file-invoice-dollar me-2"></i> Reporte de Pagos</a></li>
         </ul>
@@ -870,7 +868,6 @@ $ultimasPersonas = $conexion->query($sql);
           <li><a href="../cliente/personas.php"><i class="fas fa-user-friends me-2"></i> Personas</a></li>
           <li><a href="../cliente/universidades.php"><i class="fas fa-university me-2"></i> Universidades</a></li>
           <li><a href="../cliente/usuarios_sistema.php"><i class="fas fa-user-cog me-2"></i> Usuario</a></li>
-          <li><a href="../cliente/FormacionSacramental.php"><i class="fas fa-book-reader me-2"></i> Formación Sacramental</a></li>
         </ul>
       </li>
 

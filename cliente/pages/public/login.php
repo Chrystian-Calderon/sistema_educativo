@@ -28,9 +28,9 @@ if (isset($_SESSION['notificacion'])) {
         bg-white">
         <!-- Logo -->
             <div class="text-center mb-3">
-                <img src="<?= url('cliente/assets/img/logo.jpg') ?>" alt="Logo Oratorio y Liturgia" class="logo-form">
+                <img src="<?= url('cliente/assets/img/logo.jpg') ?>" alt="Logo Sistema Educativo" class="logo-form">
             </div>
-            <h2 class="text-center mb-4 text-primary">ORATORIO Y LITURGIA</h2>
+            <h2 class="text-center mb-4 text-primary">SISTEMA EDUCATIVO</h2>
 
             <!--Formulario de Login de Acceso-->
                 <form action="<?= url('/login') ?>" method="POST">

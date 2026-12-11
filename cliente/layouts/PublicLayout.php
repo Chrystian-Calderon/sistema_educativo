@@ -1,5 +1,5 @@
 <?php
-$pageTitle = $pageTitle ?? 'Oratorio y Liturgia';
+$pageTitle = $pageTitle ?? 'Sistema Educativo';
 require_once appPath('cliente/components/Navbar.php');
 require_once appPath('cliente/components/footer/FooterIndex.php');
 require_once appPath('cliente/components/footer/FooterPublic.php');

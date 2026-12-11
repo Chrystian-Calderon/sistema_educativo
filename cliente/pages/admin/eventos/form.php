@@ -47,7 +47,7 @@ ob_start();
             </label>
             <input type="text" class="form-control" id="nombre_evento" required
                    value="<?= $esEdicion ? htmlspecialchars($evento['nombre_evento']) : '' ?>"
-                   placeholder="Ej: Retiro Espiritual 2026">
+                   placeholder="Ej: Conferencia Académica 2026">
           </div>
         </div>
 
@@ -86,7 +86,7 @@ ob_start();
             </label>
             <input type="text" class="form-control" id="lugar"
                    value="<?= $esEdicion ? htmlspecialchars($evento['lugar'] ?? '') : '' ?>"
-                   placeholder="Ej: Iglesia San Juan">
+                   placeholder="Ej: Auditorio Central">
           </div>
           <div class="col-md-6 mb-3">
             <label for="estado" class="form-label">

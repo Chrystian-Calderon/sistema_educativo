@@ -117,13 +117,6 @@ function renderSidebar(): void {
                 </li>
             </ul>
         </li>
-        <!-- ================= SACRAMENTOS ================= -->
-        <li>
-            <a href="<?= url('/sacramentos') ?>">
-                <i class="fas fa-church me-2"></i>
-                Sacramentos
-            </a>
-        </li>
         <!-- ================= PANELES ================= -->
         <li class="has-submenu">
             <div
@@ -186,12 +179,6 @@ function renderSidebar(): void {
                     <a href="<?= url('/reportes/participantes') ?>">
                         <i class="fas fa-users-viewfinder me-2"></i>
                         Reporte de Participantes
-                    </a>
-                </li>
-                <li>
-                    <a href="<?= url('/reportes/formacion-sacramental') ?>">
-                        <i class="fas fa-place-of-worship me-2"></i>
-                        Reporte de Formación Sacramental
                     </a>
                 </li>
                 <li>

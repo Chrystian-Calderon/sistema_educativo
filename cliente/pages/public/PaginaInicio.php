@@ -26,7 +26,7 @@ ob_start();
     <!-- BOTONES FLOTANTES DERECHOS (WhatsApp y Sugerencias - BAJADOS) -->
     <div class="floating-buttons">
         <!-- Botón de WhatsApp -->
-        <a href="https://wa.me/59172060082?text=Hola%2C%20me%20gustar%C3%ADa%20obtener%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Oratorio%20y%20Liturgia" target="_blank" class="floating-btn btn-whatsapp" title="WhatsApp">
+        <a href="https://wa.me/59172060082?text=Hola%2C%20me%20gustar%C3%ADa%20obtener%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20Sistema%20Educativo" target="_blank" class="floating-btn btn-whatsapp" title="WhatsApp">
             <i class="fab fa-whatsapp"></i>
         </a>
 
@@ -110,12 +110,12 @@ if (!empty($carouselSlides)):
             <div class="row align-items-center g-5 mb-5">
                 <div class="col-lg-6">
                     <h1 class="display-3 fw-bold text-dark lh-sm mb-4">
-                        <span class="text-primary">Comunidad Pastoral Universitaria</span>
+                        <span class="text-primary">Sistema Educativo</span>
                     </h1>
 
                     <p class="lead text-secondary mb-4">
-                        Un espacio de fe, formación y servicio donde jóvenes y familias
-                        viven experiencias que transforman vidas y fortalecen la comunidad.
+                        Un espacio de formación, gestión y servicio donde estudiantes y docentes
+                        viven experiencias que transforman vidas y fortalecen la comunidad educativa.
                     </p>
 
                     <!-- Botones -->
@@ -143,7 +143,7 @@ if (!empty($carouselSlides)):
                     <div class="row mt-5 g-4 text-center">
                         <div class="col-4">
                             <h2 class="fw-bold text-primary mb-0 counter" data-target="150">0</h2>
-                            <small class="text-muted">Años formando jóvenes</small>
+                            <small class="text-muted">Años de experiencia educativa</small>
                         </div>
 
                         <div class="col-4">
@@ -182,10 +182,10 @@ if (!empty($carouselSlides)):
                                             Comunidad
                                         </span>
                                         <h2 class="fw-bold display-6">
-                                            Unidos en la fe
+                                            Unidos por la educación
                                         </h2>
                                         <p class="small">
-                                            Jóvenes compartiendo experiencias y crecimiento espiritual.
+                                            Estudiantes compartiendo experiencias y crecimiento académico.
                                         </p>
                                     </div>
                                 </div>
@@ -228,10 +228,10 @@ if (!empty($carouselSlides)):
                                             Servicio
                                         </span>
                                         <h2 class="fw-bold display-6">
-                                            Evangelio en acción
+                                            Servicio y solidaridad
                                         </h2>
                                         <p class="small">
-                                            Comprometidos con el servicio y la solidaridad.
+                                            Comprometidos con el servicio y la comunidad.
                                         </p>
                                     </div>
                                 </div>
@@ -276,14 +276,14 @@ if (!empty($carouselSlides)):
                     <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=900"
                         class="card-img-top"
                         style="height: 250px; object-fit: cover;"
-                        alt="Oración">
+                        alt="Aula">
                     <div class="card-body p-4 text-center">
                         <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
-                            <i class="fas fa-praying-hands text-primary fs-4"></i>
+                            <i class="fas fa-book-open text-primary fs-4"></i>
                         </div>
-                        <h4 class="fw-bold">Espacios de oración</h4>
+                        <h4 class="fw-bold">Aulas y talleres</h4>
                         <p class="text-muted mb-0">
-                            Momentos de reflexión, espiritualidad y encuentro con Dios.
+                            Espacios de aprendizaje, reflexión y trabajo en equipo.
                         </p>
                     </div>
                 </div>
@@ -299,9 +299,9 @@ if (!empty($carouselSlides)):
                         <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
                             <i class="fas fa-users text-success fs-4"></i>
                         </div>
-                        <h4 class="fw-bold">Formación juvenil</h4>
+                        <h4 class="fw-bold">Formación académica</h4>
                         <p class="text-muted mb-0">
-                            Actividades dinámicas para el crecimiento humano y cristiano.
+                            Actividades dinámicas para el crecimiento humano y profesional.
                         </p>
                     </div>
                 </div>
@@ -319,7 +319,7 @@ if (!empty($carouselSlides)):
                         </div>
                         <h4 class="fw-bold">Servicio comunitario</h4>
                         <p class="text-muted mb-0">
-                            Compartimos esperanza mediante acciones solidarias.
+                            Compartimos conocimiento mediante acciones solidarias.
                         </p>
                     </div>
                 </div>
@@ -329,8 +329,8 @@ if (!empty($carouselSlides)):
         <!-- BOTÓN GIGANTE DE PARTICIPACIÓN -->
         <div class="row mb-5 text-center">
             <div class="col-12">
-                <a href="<?= url('/participar') ?>" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-lg fs-5 fw-bold transition-all hover-scale">
-                    <i class="fas fa-rocket me-2"></i> ¡Quiero Participar!
+                <a href="<?= url('/registrarse') ?>" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-lg fs-5 fw-bold transition-all hover-scale">
+                    <i class="fas fa-rocket me-2"></i> ¡Quiero Inscribirme!
                 </a>
             </div>
         </div>
@@ -341,10 +341,10 @@ if (!empty($carouselSlides)):
         <div class="row align-items-center g-5">
             <div class="col-lg-5">
                 <h2 class="display-5 fw-bold mb-4">
-                    Vive la experiencia del Oratorio
+                    Vive la experiencia del Sistema Educativo
                 </h2>
                 <p class="text-secondary lead">
-                    Reflexiones, celebraciones y momentos especiales compartidos
+                    Clases, talleres y momentos especiales compartidos
                     con toda la comunidad.
                 </p>
                 <div class="d-flex flex-column gap-3 mt-4">
@@ -352,14 +352,14 @@ if (!empty($carouselSlides)):
                         <div class="bg-primary bg-opacity-10 rounded-circle p-3">
                             <i class="fas fa-check text-primary"></i>
                         </div>
-                        <span>Eventos y celebraciones</span>
+                        <span>Eventos y actividades</span>
                     </div>
 
                     <div class="d-flex align-items-center gap-3">
                         <div class="bg-success bg-opacity-10 rounded-circle p-3">
                             <i class="fas fa-check text-success"></i>
                         </div>
-                        <span>Formación espiritual</span>
+                        <span>Formación académica</span>
                     </div>
 
                     <div class="d-flex align-items-center gap-3">
@@ -386,7 +386,7 @@ if (!empty($carouselSlides)):
     <section id="eventos" class="py-5">
         <div class="container">
             <h2 class="text-center fw-bold border-bottom border-primary pb-2 mb-5">Próximos Eventos</h2>
-            <p class="text-center mb-5 lead">No te pierdas nuestras próximas actividades y celebraciones especiales.</p>
+            <p class="text-center mb-5 lead">No te pierdas nuestras próximas actividades y encuentros académicos.</p>
             <div class="eventos-wrapper">
                 <button class="btn btn-primary eventos-control eventos-prev" type="button" aria-label="Evento anterior"><i class="bi bi-chevron-left"></i></button>
                 <div class="eventos-scroll" id="eventosScroll" data-url="<?= url('/inicio-eventos-data') ?>">
@@ -403,16 +403,16 @@ if (!empty($carouselSlides)):
     <section id="actividades" class="py-5 bg-light">
         <div class="container">
             <h2 class="text-center fw-bold border-bottom border-primary pb-2 mb-5">Actividades Regulares</h2>
-            <p class="text-center mb-5 lead">Participa en nuestras actividades semanales diseñadas para todas las edades.</p>
+            <p class="text-center mb-5 lead">Participa en nuestras actividades regulares diseñadas para toda la comunidad estudiantil.</p>
             <div class="row g-4">
                 <div class="col-md-6">
                     <div class="card mb-4 border-0 shadow-sm">
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="card-title mb-0">Misa Dominical</h5><span class="badge bg-primary">Todos los Domingos</span>
+                                <h5 class="card-title mb-0">Tutorías Académicas</h5><span class="badge bg-primary">Todos los Lunes</span>
                             </div>
                             <p class="card-text"><i class="bi bi-clock me-2"></i>8:00 AM, 10:00 AM, 12:00 PM</p>
-                            <p class="card-text">Celebración eucarística para toda la comunidad. Incluye música en vivo y homilía especial para niños en el horario de las 10:00 AM.</p>
+                            <p class="card-text">Sesiones de apoyo académico para todas las carreras, con docentes especializados y material de estudio.</p>
                             <div class="progress mt-3" style="height: 8px;">
                                 <div class="progress-bar" role="progressbar" style="width: 85%;"></div>
                             </div>
@@ -424,10 +424,10 @@ if (!empty($carouselSlides)):
                     <div class="card mb-4 border-0 shadow-sm">
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="card-title mb-0">Grupo de Jóvenes</h5><span class="badge bg-success">Todos los Viernes</span>
+                                <h5 class="card-title mb-0">Taller de Estudio</h5><span class="badge bg-success">Todos los Viernes</span>
                             </div>
                             <p class="card-text"><i class="bi bi-clock me-2"></i>7:00 PM - 9:00 PM</p>
-                            <p class="card-text">Encuentros para jóvenes de 15 a 25 años con dinámicas, charlas, oración y actividades sociales.</p>
+                            <p class="card-text">Encuentros para estudiantes con dinámicas, charlas, técnicas de estudio y actividades sociales.</p>
                             <div class="progress mt-3" style="height: 8px;">
                                 <div class="progress-bar bg-success" role="progressbar" style="width: 65%;"></div>
                             </div>
@@ -439,10 +439,10 @@ if (!empty($carouselSlides)):
                     <div class="card mb-4 border-0 shadow-sm">
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="card-title mb-0">Catequesis Familiar</h5><span class="badge bg-info">Todos los Sábados</span>
+                                <h5 class="card-title mb-0">Refuerzo Escolar</h5><span class="badge bg-info">Todos los Sábados</span>
                             </div>
                             <p class="card-text"><i class="bi bi-clock me-2"></i>10:00 AM - 12:00 PM</p>
-                            <p class="card-text">Formación en la fe para niños y sus familias, preparación para los sacramentos.</p>
+                            <p class="card-text">Apoyo académico para estudiantes y sus familias, con materias de lengua, matemáticas y ciencias.</p>
                             <div class="progress mt-3" style="height: 8px;">
                                 <div class="progress-bar bg-info" role="progressbar" style="width: 90%;"></div>
                             </div>
@@ -454,10 +454,10 @@ if (!empty($carouselSlides)):
                     <div class="card mb-4 border-0 shadow-sm">
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h5 class="card-title mb-0">Adoración Eucarística</h5><span class="badge bg-purple" style="background-color: #6f42c1;">Primer Viernes de mes</span>
+                                <h5 class="card-title mb-0">Seminario de Investigación</h5><span class="badge bg-purple" style="background-color: #6f42c1;">Primer Viernes de mes</span>
                             </div>
                             <p class="card-text"><i class="bi bi-clock me-2"></i>7:00 PM - 8:00 PM</p>
-                            <p class="card-text">Momento de oración silenciosa ante el Santísimo Sacramento.</p>
+                            <p class="card-text">Espacio de reflexión y trabajo académico para presentar proyectos de investigación.</p>
                             <div class="progress mt-3" style="height: 8px;">
                                 <div class="progress-bar" style="background-color: #6f42c1; width: 75%;"></div>
                             </div>
@@ -469,16 +469,16 @@ if (!empty($carouselSlides)):
         </div>
     </section>
 
-    <!-- 3. SERVICIOS ESPIRITUALES (Profundidad Institucional) -->
-    <section id="servicios-espirituales" class="py-5">
+    <!-- 3. SERVICIOS ACADÉMICOS (Profundidad Institucional) -->
+    <section id="servicios-academicos" class="py-5">
         <div class="container">
-            <h2 class="text-center fw-bold border-bottom border-primary pb-2 mb-5">Nuestros Servicios Espirituales</h2>
-            <p class="text-center mb-5 lead">Ofrecemos una variedad de servicios espirituales para fortalecer tu fe y conexión con Dios.</p>
+            <h2 class="text-center fw-bold border-bottom border-primary pb-2 mb-5">Nuestros Servicios Académicos</h2>
+            <p class="text-center mb-5 lead">Ofrecemos una variedad de servicios para fortalecer tu formación y tu experiencia estudiantil.</p>
             <div class="row g-4">
                 <div class="col-lg-4 col-md-6">
                     <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
                         <div class="position-relative" style="height: 250px; overflow: hidden;">
-                            <img src="<?= url('cliente/assets/img/img_eucaristía.jpg') ?>" alt="Misas" class="w-100 h-100 object-fit-cover transition-transform" style="transition: transform 0.5s ease;">
+                            <img src="<?= url('cliente/assets/img/comunidad-1.jpeg') ?>" alt="Programas académicos" class="w-100 h-100 object-fit-cover transition-transform" style="transition: transform 0.5s ease;">
                             <span class="position-absolute top-0 start-0 bg-primary text-white px-3 py-1 m-3 rounded-pill">Nuevo</span>
                         </div>
                         <div class="card-body d-flex flex-column p-4">
@@ -486,11 +486,11 @@ if (!empty($carouselSlides)):
                                 <div class="bg-primary bg-opacity-10 p-2 rounded me-3">
                                     <i class="bi bi-calendar-check text-primary fs-4"></i>
                                 </div>
-                                <h5 class="card-title fw-bold mb-0">Celebraciones Eucarísticas</h5>
+                                <h5 class="card-title fw-bold mb-0">Programas Académicos</h5>
                             </div>
-                            <p class="card-text flex-grow-1 text-muted">Participa en nuestras misas diarias y dominicales, así como en celebraciones especiales durante el año litúrgico.</p>
+                            <p class="card-text flex-grow-1 text-muted">Participa en nuestras actividades académicas, cursos y talleres durante todo el año lectivo.</p>
                             <div class="mt-auto pt-3">
-                                <button type="button" class="btn btn-primary w-100 py-2 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalEucaristia">Ver Horarios <i class="bi bi-clock ms-1"></i></button>
+                                <a href="<?= url('/ver-actividades') ?>" class="btn btn-primary w-100 py-2 fw-semibold">Ver Actividades <i class="bi bi-arrow-right ms-1"></i></a>
                             </div>
                         </div>
                     </div>
@@ -498,19 +498,19 @@ if (!empty($carouselSlides)):
                 <div class="col-lg-4 col-md-6">
                     <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
                         <div class="position-relative" style="height: 250px; overflow: hidden;">
-                            <img src="<?= url('cliente/assets/img/Sacramentos.jpg') ?>" alt="Sacramentos" class="w-100 h-100 object-fit-cover transition-transform" style="transition: transform 0.5s ease;">
+                            <img src="<?= url('cliente/assets/img/comunidad-3.jpeg') ?>" alt="Eventos" class="w-100 h-100 object-fit-cover transition-transform" style="transition: transform 0.5s ease;">
                             <span class="position-absolute top-0 start-0 bg-success text-white px-3 py-1 m-3 rounded-pill">Destacado</span>
                         </div>
                         <div class="card-body d-flex flex-column p-4">
                             <div class="d-flex align-items-center mb-3">
                                 <div class="bg-success bg-opacity-10 p-2 rounded me-3">
-                                    <i class="bi bi-heart-fill text-success fs-4"></i>
+                                    <i class="bi bi-people-fill text-success fs-4"></i>
                                 </div>
-                                <h5 class="card-title fw-bold mb-0">Sacramentos</h5>
+                                <h5 class="card-title fw-bold mb-0">Eventos y Talleres</h5>
                             </div>
-                            <p class="card-text flex-grow-1 text-muted">Celebramos todos los sacramentos: bautismo, primera comunión, confirmación, reconciliación, unción de los enfermos y matrimonio.</p>
+                            <p class="card-text flex-grow-1 text-muted">Encuentros, conferencias y talleres abiertos a toda la comunidad estudiantil.</p>
                             <div class="mt-auto pt-3">
-                                <button type="button" class="btn btn-success w-100 py-2 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalSacramentos">Más Información <i class="bi bi-info-circle ms-1"></i></button>
+                                <a href="<?= url('/ver-eventos') ?>" class="btn btn-success w-100 py-2 fw-semibold">Ver Eventos <i class="bi bi-arrow-right ms-1"></i></a>
                             </div>
                         </div>
                     </div>
@@ -518,19 +518,19 @@ if (!empty($carouselSlides)):
                 <div class="col-lg-4 col-md-6">
                     <div class="card h-100 shadow-lg border-0 rounded-4 overflow-hidden">
                         <div class="position-relative" style="height: 250px; overflow: hidden;">
-                            <img src="<?= url('cliente/assets/img/oracion.jpg') ?>" alt="Grupos de oración" class="w-100 h-100 object-fit-cover transition-transform" style="transition: transform 0.5s ease;">
+                            <img src="<?= url('cliente/assets/img/comunidad-4.jpeg') ?>" alt="Acompañamiento estudiantil" class="w-100 h-100 object-fit-cover transition-transform" style="transition: transform 0.5s ease;">
                             <span class="position-absolute top-0 start-0 bg-warning text-dark px-3 py-1 m-3 rounded-pill">Comunidad</span>
                         </div>
                         <div class="card-body d-flex flex-column p-4">
                             <div class="d-flex align-items-center mb-3">
                                 <div class="bg-warning bg-opacity-10 p-2 rounded me-3">
-                                    <i class="bi bi-people-fill text-warning fs-4"></i>
+                                    <i class="bi bi-hand-holding-heart text-warning fs-4"></i>
                                 </div>
-                                <h5 class="card-title fw-bold mb-0">Grupos de Oración</h5>
+                                <h5 class="card-title fw-bold mb-0">Acompañamiento Estudiantil</h5>
                             </div>
-                            <p class="card-text flex-grow-1 text-muted">Únete a nuestros grupos de oración para compartir y crecer juntos en la fe a través de la oración comunitaria y el estudio bíblico.</p>
+                            <p class="card-text flex-grow-1 text-muted">Orientación y apoyo para estudiantes a lo largo de su trayectoria académica.</p>
                             <div class="mt-auto pt-3">
-                                <button type="button" class="btn btn-warning text-dark w-100 py-2 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalOracion">Unirse <i class="bi bi-person-plus ms-1"></i></button>
+                                <a href="<?= url('/contacto') ?>" class="btn btn-warning text-dark w-100 py-2 fw-semibold">Contáctanos <i class="bi bi-envelope ms-1"></i></a>
                             </div>
                         </div>
                     </div>
@@ -550,8 +550,8 @@ if (!empty($carouselSlides)):
                         <div class="card-body text-center p-4">
                             <div class="mb-4"><img src="https://randomuser.me/api/portraits/women/45.jpg" alt="María González" class="rounded-circle border border-3 border-primary" width="80"></div>
                             <h5 class="card-title">María González</h5>
-                            <p class="text-muted mb-3">Miembro desde 2018</p>
-                            <p class="card-text">"Encontré en esta comunidad un hogar espiritual donde puedo crecer en mi fe. Las celebraciones litúrgicas son especialmente significativas para mí y mi familia."</p>
+                            <p class="text-muted mb-3">Docente desde 2018</p>
+                            <p class="card-text">"Encontré en esta comunidad un espacio donde puedo crecer profesionalmente. Las actividades académicas son especialmente significativas para mí y mis estudiantes."</p>
                             <div class="mt-3 text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                         </div>
                     </div>
@@ -561,8 +561,8 @@ if (!empty($carouselSlides)):
                         <div class="card-body text-center p-4">
                             <div class="mb-4"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Carlos Rodríguez" class="rounded-circle border border-3 border-primary" width="80"></div>
                             <h5 class="card-title">Carlos Rodríguez</h5>
-                            <p class="text-muted mb-3">Miembro desde 2015</p>
-                            <p class="card-text">"Los grupos de oración han transformado mi vida espiritual. La comunidad es acogedora y me ha ayudado a profundizar mi relación con Dios de manera significativa."</p>
+                            <p class="text-muted mb-3">Estudiante desde 2015</p>
+                            <p class="card-text">"Los talleres de estudio han transformado mi forma de aprender. La comunidad es acogedora y me ha ayudado a profundizar mis conocimientos de manera significativa."</p>
                             <div class="mt-3 text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
                         </div>
                     </div>
@@ -572,8 +572,8 @@ if (!empty($carouselSlides)):
                         <div class="card-body text-center p-4">
                             <div class="mb-4"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Ana Martínez" class="rounded-circle border border-3 border-primary" width="80"></div>
                             <h5 class="card-title">Ana Martínez</h5>
-                            <p class="text-muted mb-3">Miembro desde 2020</p>
-                            <p class="card-text">"Las actividades para jóvenes han sido fundamentales para que mis hijos mantengan su fe. Estoy muy agradecida por el trabajo que hacen con las nuevas generaciones."</p>
+                            <p class="text-muted mb-3">Apoderada desde 2020</p>
+                            <p class="card-text">"Las actividades académicas han sido fundamentales para que mis hijos aprendan con alegría. Estoy muy agradecida por el trabajo que hacen con las nuevas generaciones."</p>
                             <div class="mt-3 text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
                         </div>
                     </div>
@@ -586,7 +586,7 @@ if (!empty($carouselSlides)):
     <section id="contacto" class="py-5 bg-primary text-white">
         <div class="container">
             <h2 class="text-center fw-bold border-bottom border-white pb-2 mb-5">Contáctanos</h2>
-            <p class="text-center mb-5 lead">Estamos aquí para responder tus preguntas y ayudarte en tu camino espiritual.</p>
+            <p class="text-center mb-5 lead">Estamos aquí para responder tus preguntas y ayudarte en tu camino académico.</p>
             <div class="row g-4">
                 <div class="col-md-4 text-center">
                     <div class="p-4 bg-primary bg-opacity-25 rounded-3 h-100"><i class="bi bi-geo-alt fs-1 mb-3"></i>
@@ -603,7 +603,7 @@ if (!empty($carouselSlides)):
                 <div class="col-md-4 text-center">
                     <div class="p-4 bg-primary bg-opacity-25 rounded-3 h-100"><i class="bi bi-envelope fs-1 mb-3"></i>
                         <h5>Correo Electrónico</h5>
-                        <p>www.usalesiana.edu.bo<br>contacto@oratorioliturgia.org</p>
+                        <p>www.usalesiana.edu.bo<br>contacto@sistemaeducativo.org</p>
                     </div>
                 </div>
             </div>
@@ -642,140 +642,6 @@ if (!empty($carouselSlides)):
                     </form>
                 </div>
                 <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-primary">Confirmar Inscripción</button></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODALES (Ocultos a nivel visual, se activan con los botones) -->
-    <!-- Modal Eucaristía -->
-    <div class="modal fade" id="modalEucaristia" tabindex="-1" aria-labelledby="modalEucaristiaLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content rounded-4 overflow-hidden">
-                <div class="modal-header bg-primary text-white">
-                    <h2 class="modal-title fw-bold" id="modalEucaristiaLabel"><i class="bi bi-calendar-check me-2"></i> Horarios de Misas</h2>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-0">
-                    <div class="row">
-                        <div class="col-md-6 p-4">
-                            <h4 class="fw-bold mb-4">Horarios Regulares</h4>
-                            <ul class="list-group list-group-flush">
-                                <li class="list-group-item d-flex justify-content-between"><span><strong>Domingos:</strong></span><span>7:00 AM, 9:00 AM, 11:00 AM, 6:00 PM</span></li>
-                                <li class="list-group-item d-flex justify-content-between"><span><strong>Lunes a Viernes:</strong></span><span>7:00 AM, 12:00 PM</span></li>
-                                <li class="list-group-item d-flex justify-content-between"><span><strong>Sábados:</strong></span><span>7:00 AM, 5:00 PM</span></li>
-                                <li class="list-group-item d-flex justify-content-between"><span><strong>Primeros Viernes:</strong></span><span>7:00 PM (Adoración)</span></li>
-                            </ul>
-                        </div>
-                        <div class="col-md-6 bg-light p-4">
-                            <h4 class="fw-bold mb-4">Próximas Celebraciones</h4>
-                            <div class="mb-3">
-                                <h6 class="text-primary fw-bold">Navidad</h6>
-                                <p class="mb-1">24 de Diciembre: Misa de Gallo - 10:00 PM</p>
-                                <p>25 de Diciembre: Misas - 7:00 AM, 9:00 AM, 11:00 AM</p>
-                            </div>
-                            <div class="mb-3">
-                                <h6 class="text-primary fw-bold">Semana Santa</h6>
-                                <p class="mb-1">Jueves Santo: 7:00 PM</p>
-                                <p>Viernes Santo: 3:00 PM</p>
-                            </div>
-                            <div class="alert alert-info mt-4"><i class="bi bi-info-circle me-2"></i><strong>Nota:</strong> Los horarios pueden cambiar en días festivos.</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                    <button type="button" class="btn btn-primary"><i class="bi bi-download me-1"></i> Descargar Horarios</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Sacramentos -->
-    <div class="modal fade" id="modalSacramentos" tabindex="-1" aria-labelledby="modalSacramentosLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content rounded-4 overflow-hidden">
-                <div class="modal-header bg-success text-white">
-                    <h2 class="modal-title fw-bold" id="modalSacramentosLabel"><i class="bi bi-heart-fill me-2"></i> Sacramentos</h2>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <div class="row">
-                        <div class="col-md-6 mb-4">
-                            <h4 class="fw-bold mb-3">Información General</h4>
-                            <p>Ofrecemos todos los sacramentos de la Iglesia Católica. Para cada sacramento se requiere preparación previa y documentación específica.</p>
-                            <div class="accordion" id="accordionSacramentos">
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">Bautismo</button></h2>
-                                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionSacramentos">
-                                        <div class="accordion-body">
-                                            <p>Se realiza el primer sábado de cada mes a las 10:00 AM. Se requiere inscripción previa y asistencia a charlas de preparación.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">Matrimonio</button></h2>
-                                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionSacramentos">
-                                        <div class="accordion-body">
-                                            <p>Se requiere aviso de 6 meses mínimo. Es necesario asistir al curso prematrimonial y presentar documentación requerida.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <h4 class="fw-bold mb-3">Contacto para Sacramentos</h4>
-                            <div class="card border-success">
-                                <div class="card-body">
-                                    <p class="card-text"><strong>Encargada:</strong> María González</p>
-                                    <p class="card-text"><strong>Teléfono:</strong> (555) 123-4567</p>
-                                    <p class="card-text"><strong>Email:</strong> sacramentos@parroquiaejemplo.org</p>
-                                    <p class="card-text"><strong>Horario de atención:</strong> Lunes a Viernes 9:00 AM - 1:00 PM</p>
-                                    <hr>
-                                    <p class="card-text">Para solicitar información sobre cualquier sacramento, puede acudir a la oficina parroquial o contactarnos por teléfono/email.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                    <a href="#" class="btn btn-success"><i class="bi bi-telephone me-1"></i> Contactar</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Oración -->
-    <div class="modal fade" id="modalOracion" tabindex="-1" aria-labelledby="modalOracionLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content rounded-4 overflow-hidden">
-                <div class="modal-header bg-warning text-dark">
-                    <h2 class="modal-title fw-bold" id="modalOracionLabel"><i class="bi bi-people-fill me-2"></i> Unirse a Grupos de Oración</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <h4 class="fw-bold mb-3">Formulario de Inscripción</h4>
-                    <p>Complete el siguiente formulario para unirse a uno de nuestros grupos de oración. Nos contactaremos con usted en breve.</p>
-                    <form action="https://formspree.io/f/maqqoeby" method="POST">
-                        <input type="hidden" name="_subject" value="Inscripción a Grupos de Oración">
-                        <div class="mb-3"><label for="nombreOracion" class="form-label">Nombre completo *</label><input type="text" class="form-control" id="nombreOracion" name="nombre_completo" required></div>
-                        <div class="mb-3"><label for="emailOracion" class="form-label">Correo electrónico *</label><input type="email" class="form-control" id="emailOracion" name="email" required></div>
-                        <div class="mb-3"><label for="telefonoOracion" class="form-label">Teléfono</label><input type="tel" class="form-control" id="telefonoOracion" name="telefono"></div>
-                        <div class="mb-3"><label for="grupo" class="form-label">Grupo de interés *</label>
-                            <select class="form-select" id="grupo" name="grupo_interes" required>
-                                <option value="" selected disabled>Seleccione un grupo</option>
-                                <option value="jovenes">Grupo de Jóvenes (18-30 años)</option>
-                                <option value="adultos">Grupo de Adultos (30-60 años)</option>
-                                <option value="tercera_edad">Grupo de la Tercera Edad</option>
-                                <option value="matrimonios">Grupo de Matrimonios</option>
-                                <option value="estudio">Grupo de Estudio Bíblico</option>
-                            </select>
-                        </div>
-                        <div class="mb-3"><label for="mensajeOracion" class="form-label">Mensaje adicional</label><textarea class="form-control" id="mensajeOracion" name="mensaje_adicional" rows="3"></textarea></div>
-                        <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="privacidadOracion" name="acepta_privacidad" required><label class="form-check-label" for="privacidadOracion">Acepto la política de privacidad y el tratamiento de mis datos *</label></div>
-                        <div class="modal-footer pt-3 pb-0 px-0"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-warning fw-bold">Enviar Inscripción</button></div>
-                    </form>
-                </div>
             </div>
         </div>
     </div>

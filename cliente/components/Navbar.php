@@ -9,8 +9,8 @@ function renderNavbar(): void {
   <nav class="navbar navbar-expand-lg navbar-dark navbar-modern sticky-top">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
-        <i class="bi bi-church text-warning me-2"></i>
-        <span>Oratorio y Liturgia</span>
+        <i class="bi bi-mortarboard text-warning me-2"></i>
+        <span>Sistema Educativo</span>
       </a>
 
       <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -47,7 +47,7 @@ function renderNavbar(): void {
               Iniciar Sesion
             </a>
             <?php endif; ?>
-            <a class="btn btn-light btn-sm px-3 rounded-pill fw-semibold text-dark" href="<?php echo url('/participar'); ?>">
+            <a class="btn btn-light btn-sm px-3 rounded-pill fw-semibold text-dark" href="<?php echo url('/registrarse'); ?>">
               Registrarse
             </a>
           </li>

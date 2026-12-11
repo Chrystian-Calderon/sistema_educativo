@@ -8,8 +8,8 @@ $pageStyles = [
     <!-- Header simple -->
     <header class="simple-header">
         <div class="container">
-            <h1><i class="fas fa-church"></i> Oratorio y Liturgia</h1>
-            <p>Servicios para el crecimiento espiritual y comunitario</p>
+            <h1><i class="fas fa-graduation-cap"></i> Sistema Educativo</h1>
+            <p>Servicios para la formación y la comunidad estudiantil</p>
         </div>
     </header>
 
@@ -22,16 +22,16 @@ $pageStyles = [
             </div>
 
             <div class="row">
-                <!-- Formación Sacramental -->
+                <!-- Formación Académica -->
                 <div class="col-md-6 col-lg-4">
                     <div class="service-card" id="formacion">
                         <div class="service-icon">
-                            <i class="fas fa-bible"></i>
+                            <i class="fas fa-book-open"></i>
                         </div>
                         <div class="service-card-body">
-                            <h3 class="service-card-title">Formación Sacramental</h3>
+                            <h3 class="service-card-title">Formación Académica</h3>
                             <p class="service-card-text">
-                                Preparación para sacramentos: Bautismo, Primera Comunión, Confirmación y Matrimonio.
+                                Cursos, tutorías y programas de apoyo: lengua, matemáticas, ciencias e idiomas.
                             </p>
                             <a href="#" class="service-btn" data-bs-toggle="modal" data-bs-target="#modalFormacion">Más información</a>
                         </div>
@@ -63,7 +63,7 @@ $pageStyles = [
                         <div class="service-card-body">
                             <h3 class="service-card-title">Musical</h3>
                             <p class="service-card-text">
-                                Coros, grupos instrumentales y talleres de música sacra para la liturgia.
+                                Coros, grupos instrumentales y talleres de música para la comunidad.
                             </p>
                             <a href="#" class="service-btn" data-bs-toggle="modal" data-bs-target="#modalMusical">Más información</a>
                         </div>
@@ -122,16 +122,16 @@ $pageStyles = [
     </section>
 
     <!-- Modales de cada servicio -->
-    <!-- Formación Sacramental -->
+    <!-- Formación Académica -->
     <div class="modal fade" id="modalFormacion" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Formación Sacramental</h5>
+            <h5 class="modal-title">Formación Académica</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
-            <p>Ofrecemos preparación completa para sacramentos: Bautismo, Primera Comunión, Confirmación y Matrimonio. Clases personalizadas, acompañamiento espiritual y recursos online para estudiantes y familias.</p>
+            <p>Ofrecemos programas completos de formación académica: clases de apoyo, tutorías personalizadas, preparación para exámenes y recursos online para estudiantes y familias.</p>
           </div>
         </div>
       </div>
@@ -161,7 +161,7 @@ $pageStyles = [
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
-            <p>Clases de coro, talleres de instrumentos y música sacra para liturgia, desarrollando habilidades musicales y espirituales.</p>
+            <p>Clases de coro, talleres de instrumentos y formación musical, desarrollando habilidades artísticas y de trabajo en equipo.</p>
           </div>
         </div>
       </div>
@@ -176,7 +176,7 @@ $pageStyles = [
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
-            <p>Espacios de reflexión, crecimiento personal y formación espiritual especialmente diseñados para estudiantes universitarios.</p>
+            <p>Espacios de reflexión, crecimiento personal y formación integral especialmente diseñados para estudiantes universitarios.</p>
           </div>
         </div>
       </div>
@@ -191,7 +191,7 @@ $pageStyles = [
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body">
-            <p>Grupos y asociaciones para desarrollar liderazgo, fomentar la colaboración y construir comunidad en el oratorio.</p>
+            <p>Grupos y asociaciones para desarrollar liderazgo, fomentar la colaboración y construir comunidad en la institución.</p>
           </div>
         </div>
       </div>

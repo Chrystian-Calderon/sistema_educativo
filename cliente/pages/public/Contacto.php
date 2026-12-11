@@ -9,7 +9,7 @@ $pageStyles = [
     <!-- Header -->
     <div class="header">
         <div class="container">
-            <h1>Oratorio y Liturgia</h1>
+            <h1>Sistema Educativo</h1>
         </div>
     </div>
 
@@ -127,7 +127,7 @@ $pageStyles = [
     <!-- Footer -->
     <div class="footer">
         <div class="container text-center">
-            <h4>Oratorio y Liturgia - USB</h4>
+            <h4>Sistema Educativo - USB</h4>
             <p class="mb-0">&copy; 2026. Todos los derechos son reservados.</p>
         </div>
     </div>
