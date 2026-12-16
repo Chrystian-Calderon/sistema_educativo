@@ -1,20 +1,34 @@
 services:
+  web:
+    build: .
+    container_name: app-php
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - mariadb
+    networks:
+      - red-php
+
   mariadb:
     image: mariadb:11.8
     container_name: mariadb-php
-    restart: unless-stopped
-
     environment:
       MARIADB_ROOT_PASSWORD: root
       MARIADB_DATABASE: db_german
       MARIADB_USER: app
       MARIADB_PASSWORD: secret
-
     ports:
       - "3306:3306"
-
     volumes:
       - mariadb_data:/var/lib/mysql
+    networks:
+      - red-php
 
 volumes:
   mariadb_data:
+
+networks:
+  red-php:
+    driver: bridge
