@@ -1,5 +1,5 @@
 <?php
-$pageTitle = $pageTitle ?? 'Sistema Educativo';
+$pageTitle = $pageTitle ?? 'Colegio German Buch';
 require_once appPath('cliente/components/Navbar.php');
 require_once appPath('cliente/components/footer/FooterIndex.php');
 require_once appPath('cliente/components/footer/FooterPublic.php');
