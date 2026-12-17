@@ -28,27 +28,33 @@ if (isset($_SESSION['notificacion'])) {
         bg-white">
         <!-- Logo -->
             <div class="text-center mb-3">
-                <img src="<?= url('cliente/assets/img/logo.jpg') ?>" alt="Logo Sistema Educativo" class="logo-form">
+                <img src="<?= url('cliente/assets/img/logo.jpg') ?>" alt="Logo Sistema Educativo" class="logo-form" width="100">
             </div>
             <h2 class="text-center mb-4 text-primary">SISTEMA EDUCATIVO</h2>
 
             <!--Formulario de Login de Acceso-->
                 <form action="<?= url('/login') ?>" method="POST">
+                    <?php if (isset($errores['general'])): ?>
+                        <div class="alert alert-danger" role="alert">
+                            <?= htmlspecialchars($errores['general']) ?>
+                        </div>
+                    <?php endif; ?>
+
                     <div class="mb-3">
-                        <label for="exampleInputEmail" class="form-label">Correo:</label>
-                        <input type="email" class="form-control border border-primary <?= isset($errores['txtemail']) ? 'is-invalid' : '' ?>" name="txtemail" value="<?= htmlspecialchars($old['txtemail'] ?? '') ?>" required>
+                        <label for="txtemail" class="form-label">Correo:</label>
+                        <input type="email" id="txtemail" class="form-control border border-primary <?= isset($errores['txtemail']) ? 'is-invalid' : '' ?>" name="txtemail" value="<?= htmlspecialchars($old['txtemail'] ?? '') ?>" aria-describedby="error-email" required>
                         <?php if (isset($errores['txtemail'])): ?>
-                            <div class="text-danger mt-1">
+                            <div id="error-email" class="invalid-feedback">
                                 <?= htmlspecialchars($errores['txtemail']) ?>
                             </div>
                         <?php endif; ?>
                     </div>
 
                     <div class="mb-3">
-                        <label for="exampleInputPassword1" class="form-label">Password:</label>
-                        <input type="password" class="form-control border border-primary <?= isset($errores['txtpassword']) ? 'is-invalid' : '' ?>" name="txtpassword" required>
+                        <label for="txtpassword" class="form-label">Contraseña:</label>
+                        <input type="password" id="txtpassword" class="form-control border border-primary <?= isset($errores['txtpassword']) ? 'is-invalid' : '' ?>" name="txtpassword" aria-describedby="error-password" required>
                         <?php if (isset($errores['txtpassword'])): ?>
-                            <div class="text-danger mt-1">
+                            <div id="error-password" class="invalid-feedback">
                                 <?= htmlspecialchars($errores['txtpassword']) ?>
                             </div>
                         <?php endif; ?>
@@ -60,9 +66,6 @@ if (isset($_SESSION['notificacion'])) {
                         <button class="btn btn-primary" type="submit">Acceso</button>
                     </div>
                 </form>
-                <div class="mt-3">
-                    <p class="mb-0 text-center"> No tienes una cuenta? <a href="<?= url('/registrarse') ?>" class="text-primary fw-bold">Regístrate</a></p>
-                </div>
     <script src="<?= url('cliente/assets/js/notificacion.js') ?>"></script>
     <!--CDN JS Bootrap-->
     <script src="<?= url('cliente/assets/js/bootstrap.bundle.min.js') ?>"></script>
