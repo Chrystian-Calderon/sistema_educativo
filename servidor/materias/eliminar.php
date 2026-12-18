@@ -16,13 +16,16 @@ try {
         respuestaJson(false, 'Identificador de materia no válido.', null, 422);
     }
 
-    $stmt = $conexion->prepare('DELETE FROM materias WHERE id_materia = ?');
-    $stmt->bind_param('i', $id);
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
+    $afectadas = ejecutarMutacionAuditada($conexion, 'materias', 'DELETE', $id, function () use ($conexion, $id): int {
+        $stmt = $conexion->prepare('DELETE FROM materias WHERE id_materia = ?');
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        $afectadas = $stmt->affected_rows;
+        $stmt->close();
+        return $afectadas;
+    });
 
-    if ($afectadas <= 0) {
+    if ($afectadas === null) {
         respuestaJson(false, 'No se encontró la materia a eliminar.', null, 404);
     }
 

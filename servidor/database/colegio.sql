@@ -224,12 +224,8 @@ CREATE TABLE usuarios (
 -- ==========================================================
 
 -- ==========================================================
--- 8. AUDITORÍA DE TABLAS COLEGIO (triggers)
+-- 8. AUDITORÍA DE TABLAS COLEGIO (registrada desde el helper PHP)
 -- ==========================================================
--- Cada INSERT/UPDATE/DELETE en las tablas del sistema escolar
--- genera un registro en auditoria_colegio. El usuario se toma
--- de la variable de sesión @auditor_usuario (la fija
--- conectar() con el CI del usuario en sesión).
 
 CREATE TABLE IF NOT EXISTS auditoria_colegio (
     id_auditoria BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

@@ -31,13 +31,16 @@ try {
         respuestaJson(false, 'No se puede eliminar: la matrícula ya tiene calificaciones registradas. Cambie el estado a ABANDONO.', null, 409);
     }
 
-    $stmt = $conexion->prepare('DELETE FROM matriculas WHERE id_matricula = ?');
-    $stmt->bind_param('i', $id);
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
+    $afectadas = ejecutarMutacionAuditada($conexion, 'matriculas', 'DELETE', $id, function () use ($conexion, $id): int {
+        $stmt = $conexion->prepare('DELETE FROM matriculas WHERE id_matricula = ?');
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        $afectadas = $stmt->affected_rows;
+        $stmt->close();
+        return $afectadas;
+    });
 
-    if ($afectadas <= 0) {
+    if ($afectadas === null) {
         respuestaJson(false, 'No se encontró la matrícula a eliminar.', null, 404);
     }
 

@@ -31,24 +31,60 @@ try {
         respuestaJson(false, 'No se encontró el vínculo a desvincular.', null, 404);
     }
 
-    $stmt = $conexion->prepare(
-        'DELETE FROM estudiante_tutor WHERE id_estudiante = ? AND id_tutor = ?'
-    );
-    $stmt->bind_param('ii', $idEstudiante, $idTutor);
-    $stmt->execute();
-    $stmt->close();
-
-    // Si era el contacto principal, promover al primer vínculo restante
-    if ((int) $vinculo['es_contacto_principal'] === 1) {
-        $stmt = $conexion->prepare(
-            'UPDATE estudiante_tutor SET es_contacto_principal = TRUE
-             WHERE id_estudiante = ?
-             ORDER BY id_tutor ASC
-             LIMIT 1'
+    $conexion->begin_transaction();
+    try {
+        ejecutarMutacionAuditada(
+            $conexion,
+            'estudiante_tutor',
+            'DELETE',
+            ['id_estudiante' => $idEstudiante, 'id_tutor' => $idTutor],
+            function () use ($conexion, $idEstudiante, $idTutor): bool {
+                $stmt = $conexion->prepare(
+                    'DELETE FROM estudiante_tutor WHERE id_estudiante = ? AND id_tutor = ?'
+                );
+                $stmt->bind_param('ii', $idEstudiante, $idTutor);
+                $stmt->execute();
+                $stmt->close();
+                return true;
+            },
+            true
         );
-        $stmt->bind_param('i', $idEstudiante);
-        $stmt->execute();
-        $stmt->close();
+
+        if ((int) $vinculo['es_contacto_principal'] === 1) {
+            $stmt = $conexion->prepare(
+                'SELECT id_tutor FROM estudiante_tutor
+                 WHERE id_estudiante = ? ORDER BY id_tutor ASC LIMIT 1 FOR UPDATE'
+            );
+            $stmt->bind_param('i', $idEstudiante);
+            $stmt->execute();
+            $tutorPromovido = $stmt->get_result()->fetch_assoc();
+            $stmt->close();
+            if ($tutorPromovido !== null) {
+                $idTutorPromovido = (int) $tutorPromovido['id_tutor'];
+                ejecutarMutacionAuditada(
+                    $conexion,
+                    'estudiante_tutor',
+                    'UPDATE',
+                    ['id_estudiante' => $idEstudiante, 'id_tutor' => $idTutorPromovido],
+                    function () use ($conexion, $idEstudiante, $idTutorPromovido): bool {
+                        $stmt = $conexion->prepare(
+                            'UPDATE estudiante_tutor SET es_contacto_principal = TRUE
+                             WHERE id_estudiante = ? AND id_tutor = ?'
+                        );
+                        $stmt->bind_param('ii', $idEstudiante, $idTutorPromovido);
+                        $stmt->execute();
+                        $stmt->close();
+                        return true;
+                    },
+                    true
+                );
+            }
+        }
+
+        $conexion->commit();
+    } catch (Throwable $e) {
+        $conexion->rollback();
+        throw $e;
     }
 
     respuestaJson(true, 'Tutor desvinculado correctamente.');

@@ -57,28 +57,34 @@ try {
         }
     }
 
-    $stmt = $conexion->prepare(
-        'INSERT INTO estudiantes
-         (codigo_rude, ci, nombres, apellido_paterno, apellido_materno, fecha_nacimiento, genero,
-          direccion, telefono_emergencia, estado)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
-    );
-    $stmt->bind_param(
-        'ssssssssss',
-        $codigoRude,
-        $ci,
-        $nombres,
-        $apellidoPaterno,
-        $apellidoMaterno,
-        $fechaNacimiento,
-        $genero,
-        $direccion,
-        $telefonoEmergencia,
-        $estado
-    );
-    $stmt->execute();
-    $id = $conexion->insert_id;
-    $stmt->close();
+    $id = ejecutarMutacionAuditada($conexion, 'estudiantes', 'INSERT', null, function () use (
+        $conexion, $codigoRude, $ci, $nombres, $apellidoPaterno, $apellidoMaterno,
+        $fechaNacimiento, $genero, $direccion, $telefonoEmergencia, $estado
+    ): int {
+        $stmt = $conexion->prepare(
+            'INSERT INTO estudiantes
+             (codigo_rude, ci, nombres, apellido_paterno, apellido_materno, fecha_nacimiento, genero,
+              direccion, telefono_emergencia, estado)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->bind_param(
+            'ssssssssss',
+            $codigoRude,
+            $ci,
+            $nombres,
+            $apellidoPaterno,
+            $apellidoMaterno,
+            $fechaNacimiento,
+            $genero,
+            $direccion,
+            $telefonoEmergencia,
+            $estado
+        );
+        $stmt->execute();
+        $id = $conexion->insert_id;
+        $stmt->close();
+        return $id;
+    });
 
     respuestaJson(true, 'Estudiante registrado correctamente.', ['id_estudiante' => (int) $id]);
 } catch (mysqli_sql_exception $e) {

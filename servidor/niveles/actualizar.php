@@ -30,13 +30,16 @@ try {
         respuestaJson(false, 'Ya existe otro nivel con ese nombre.', null, 422);
     }
 
-    $stmt = $conexion->prepare('UPDATE niveles SET nombre = ? WHERE id_nivel = ?');
-    $stmt->bind_param('si', $nombre, $id);
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
+    $afectadas = ejecutarMutacionAuditada($conexion, 'niveles', 'UPDATE', $id, function () use ($conexion, $nombre, $id): int {
+        $stmt = $conexion->prepare('UPDATE niveles SET nombre = ? WHERE id_nivel = ?');
+        $stmt->bind_param('si', $nombre, $id);
+        $stmt->execute();
+        $afectadas = $stmt->affected_rows;
+        $stmt->close();
+        return $afectadas;
+    });
 
-    if ($afectadas <= 0) {
+    if ($afectadas === null) {
         respuestaJson(false, 'No se encontró el nivel a actualizar.', null, 404);
     }
 

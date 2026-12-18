@@ -29,11 +29,14 @@ try {
         respuestaJson(false, 'Ya existe un nivel con ese nombre.', null, 422);
     }
 
-    $stmt = $conexion->prepare('INSERT INTO niveles (nombre) VALUES (?)');
-    $stmt->bind_param('s', $nombre);
-    $stmt->execute();
-    $id = $conexion->insert_id;
-    $stmt->close();
+    $id = ejecutarMutacionAuditada($conexion, 'niveles', 'INSERT', null, function () use ($conexion, $nombre): int {
+        $stmt = $conexion->prepare('INSERT INTO niveles (nombre) VALUES (?)');
+        $stmt->bind_param('s', $nombre);
+        $stmt->execute();
+        $id = $conexion->insert_id;
+        $stmt->close();
+        return $id;
+    });
 
     respuestaJson(true, 'Nivel registrado correctamente.', ['id_nivel' => $id]);
 } catch (mysqli_sql_exception $e) {

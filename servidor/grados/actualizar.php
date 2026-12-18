@@ -32,22 +32,17 @@ try {
         respuestaJson(false, 'Ya existe otro grado con ese nombre en el nivel seleccionado.', null, 422);
     }
 
-    $stmt = $conexion->prepare('UPDATE grados SET id_nivel = ?, nombre = ?, orden = ? WHERE id_grado = ?');
-    $stmt->bind_param('isii', $idNivel, $nombre, $orden, $id);
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
-
-    if ($afectadas <= 0) {
-        // Puede ser 0 si no hubo cambios reales; verificar existencia
-        $stmt = $conexion->prepare('SELECT COUNT(*) AS n FROM grados WHERE id_grado = ?');
-        $stmt->bind_param('i', $id);
+    $afectadas = ejecutarMutacionAuditada($conexion, 'grados', 'UPDATE', $id, function () use ($conexion, $idNivel, $nombre, $orden, $id): int {
+        $stmt = $conexion->prepare('UPDATE grados SET id_nivel = ?, nombre = ?, orden = ? WHERE id_grado = ?');
+        $stmt->bind_param('isii', $idNivel, $nombre, $orden, $id);
         $stmt->execute();
-        $existeReg = (int) $stmt->get_result()->fetch_assoc()['n'];
+        $afectadas = $stmt->affected_rows;
         $stmt->close();
-        if ($existeReg === 0) {
-            respuestaJson(false, 'No se encontró el grado a actualizar.', null, 404);
-        }
+        return $afectadas;
+    });
+
+    if ($afectadas === null) {
+        respuestaJson(false, 'No se encontró el grado a actualizar.', null, 404);
     }
 
     respuestaJson(true, 'Grado actualizado correctamente.');

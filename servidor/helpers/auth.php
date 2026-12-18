@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once appPath('servidor/helpers/auditoria.php');
 
 /**
  * Auth helpers for colegio_db (roles: ADMIN, SECRETARIA, DOCENTE).
@@ -71,11 +72,14 @@ function login(string $ci, string $password): ?array
     // Registro de último acceso (best-effort)
     try {
         $conexion = conectar();
-        $stmt = $conexion->prepare('UPDATE usuarios SET ultimo_acceso = NOW() WHERE id_usuario = ?');
         $id = $sesion['id_usuario'];
-        $stmt->bind_param('i', $id);
-        $stmt->execute();
-        $stmt->close();
+        ejecutarMutacionAuditada($conexion, 'usuarios', 'UPDATE', $id, function () use ($conexion, $id): bool {
+            $stmt = $conexion->prepare('UPDATE usuarios SET ultimo_acceso = NOW() WHERE id_usuario = ?');
+            $stmt->bind_param('i', $id);
+            $stmt->execute();
+            $stmt->close();
+            return true;
+        });
         $conexion->close();
     } catch (Throwable $e) {
         error_log('No se pudo actualizar ultimo_acceso: ' . $e->getMessage());

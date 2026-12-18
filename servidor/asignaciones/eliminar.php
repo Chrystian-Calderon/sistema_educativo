@@ -27,13 +27,16 @@ try {
     $conteo = $stmt->get_result()->fetch_assoc();
     $stmt->close();
 
-    $stmt = $conexion->prepare('DELETE FROM asignacion_materias WHERE id_asignacion = ?');
-    $stmt->bind_param('i', $id);
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
+    $afectadas = ejecutarMutacionAuditada($conexion, 'asignacion_materias', 'DELETE', $id, function () use ($conexion, $id): int {
+        $stmt = $conexion->prepare('DELETE FROM asignacion_materias WHERE id_asignacion = ?');
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        $afectadas = $stmt->affected_rows;
+        $stmt->close();
+        return $afectadas;
+    });
 
-    if ($afectadas <= 0) {
+    if ($afectadas === null) {
         respuestaJson(false, 'No se encontró la asignación a eliminar.', null, 404);
     }
 

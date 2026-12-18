@@ -31,21 +31,17 @@ try {
         }
     }
 
-    $stmt = $conexion->prepare('UPDATE materias SET codigo = ?, nombre = ?, area = ? WHERE id_materia = ?');
-    $stmt->bind_param('sssi', $codigo, $nombre, $area, $id);
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
-
-    if ($afectadas <= 0) {
-        $stmt = $conexion->prepare('SELECT COUNT(*) AS n FROM materias WHERE id_materia = ?');
-        $stmt->bind_param('i', $id);
+    $afectadas = ejecutarMutacionAuditada($conexion, 'materias', 'UPDATE', $id, function () use ($conexion, $codigo, $nombre, $area, $id): int {
+        $stmt = $conexion->prepare('UPDATE materias SET codigo = ?, nombre = ?, area = ? WHERE id_materia = ?');
+        $stmt->bind_param('sssi', $codigo, $nombre, $area, $id);
         $stmt->execute();
-        $existe = (int) $stmt->get_result()->fetch_assoc()['n'];
+        $afectadas = $stmt->affected_rows;
         $stmt->close();
-        if ($existe === 0) {
-            respuestaJson(false, 'No se encontró la materia a actualizar.', null, 404);
-        }
+        return $afectadas;
+    });
+
+    if ($afectadas === null) {
+        respuestaJson(false, 'No se encontró la materia a actualizar.', null, 404);
     }
 
     respuestaJson(true, 'Materia actualizada correctamente.');

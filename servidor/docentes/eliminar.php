@@ -16,13 +16,16 @@ try {
         respuestaJson(false, 'Identificador de docente no válido.', null, 422);
     }
 
-    $stmt = $conexion->prepare('DELETE FROM docentes WHERE id_docente = ?');
-    $stmt->bind_param('i', $id);
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
+    $afectadas = ejecutarMutacionAuditada($conexion, 'docentes', 'DELETE', $id, function () use ($conexion, $id): int {
+        $stmt = $conexion->prepare('DELETE FROM docentes WHERE id_docente = ?');
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        $afectadas = $stmt->affected_rows;
+        $stmt->close();
+        return $afectadas;
+    });
 
-    if ($afectadas <= 0) {
+    if ($afectadas === null) {
         respuestaJson(false, 'No se encontró el docente a eliminar.', null, 404);
     }
 

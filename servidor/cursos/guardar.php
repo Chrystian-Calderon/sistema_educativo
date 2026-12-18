@@ -59,14 +59,17 @@ try {
         respuestaJson(false, 'Ya existe ese paralelo/turno para el grado en la gestión seleccionada.', null, 422);
     }
 
-    $stmt = $conexion->prepare(
-        'INSERT INTO cursos_paralelos (id_gestion, id_grado, paralelo, turno, cupo_maximo)
-         VALUES (?, ?, ?, ?, ?)'
-    );
-    $stmt->bind_param('iissi', $idGestion, $idGrado, $paralelo, $turno, $cupo);
-    $stmt->execute();
-    $id = $conexion->insert_id;
-    $stmt->close();
+    $id = ejecutarMutacionAuditada($conexion, 'cursos_paralelos', 'INSERT', null, function () use ($conexion, $idGestion, $idGrado, $paralelo, $turno, $cupo): int {
+        $stmt = $conexion->prepare(
+            'INSERT INTO cursos_paralelos (id_gestion, id_grado, paralelo, turno, cupo_maximo)
+             VALUES (?, ?, ?, ?, ?)'
+        );
+        $stmt->bind_param('iissi', $idGestion, $idGrado, $paralelo, $turno, $cupo);
+        $stmt->execute();
+        $id = $conexion->insert_id;
+        $stmt->close();
+        return $id;
+    });
 
     respuestaJson(true, 'Curso paralelo aperturado correctamente.', ['id_curso_paralelo' => $id]);
 } catch (mysqli_sql_exception $e) {

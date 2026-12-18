@@ -65,8 +65,13 @@ try {
             $finStr = $tFin->format('Y-m-d');
             $nombre = $nombres[$i];
 
-            $stmt->bind_param('issss', $idGestion, $numero, $nombre, $iniStr, $finStr);
-            $stmt->execute();
+            ejecutarMutacionAuditada($conexion, 'trimestres', 'INSERT', null, function () use (
+                $conexion, $idGestion, $numero, $nombre, $iniStr, $finStr, $stmt
+            ): int {
+                $stmt->bind_param('issss', $idGestion, $numero, $nombre, $iniStr, $finStr);
+                $stmt->execute();
+                return $conexion->insert_id;
+            }, true);
         }
         $stmt->close();
 

@@ -65,13 +65,19 @@ try {
         respuestaJson(false, 'Ya existe ese paralelo/turno para el grado en esta gestión.', null, 422);
     }
 
-    $stmt = $conexion->prepare(
-        'UPDATE cursos_paralelos SET id_grado = ?, paralelo = ?, turno = ?, cupo_maximo = ?
-         WHERE id_curso_paralelo = ?'
-    );
-    $stmt->bind_param('iissi', $idGrado, $paralelo, $turno, $cupo, $id);
-    $stmt->execute();
-    $stmt->close();
+    $actualizado = ejecutarMutacionAuditada($conexion, 'cursos_paralelos', 'UPDATE', $id, function () use ($conexion, $idGrado, $paralelo, $turno, $cupo, $id): bool {
+        $stmt = $conexion->prepare(
+            'UPDATE cursos_paralelos SET id_grado = ?, paralelo = ?, turno = ?, cupo_maximo = ?
+             WHERE id_curso_paralelo = ?'
+        );
+        $stmt->bind_param('iissi', $idGrado, $paralelo, $turno, $cupo, $id);
+        $stmt->execute();
+        $stmt->close();
+        return true;
+    });
+    if ($actualizado === null) {
+        respuestaJson(false, 'No se encontró el curso a actualizar.', null, 404);
+    }
 
     respuestaJson(true, 'Curso paralelo actualizado correctamente.');
 } catch (mysqli_sql_exception $e) {

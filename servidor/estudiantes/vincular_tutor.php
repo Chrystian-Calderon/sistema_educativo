@@ -58,11 +58,34 @@ try {
         // Máximo un contacto principal por estudiante (regla de aplicación)
         if ($esContactoPrincipal) {
             $stmt = $conexion->prepare(
-                'UPDATE estudiante_tutor SET es_contacto_principal = FALSE WHERE id_estudiante = ?'
+                'SELECT id_tutor FROM estudiante_tutor
+                 WHERE id_estudiante = ? AND es_contacto_principal = TRUE
+                 FOR UPDATE'
             );
             $stmt->bind_param('i', $idEstudiante);
             $stmt->execute();
+            $vinculosPrincipales = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             $stmt->close();
+            foreach ($vinculosPrincipales as $vinculoPrincipal) {
+                $idTutorAnterior = (int) $vinculoPrincipal['id_tutor'];
+                ejecutarMutacionAuditada(
+                    $conexion,
+                    'estudiante_tutor',
+                    'UPDATE',
+                    ['id_estudiante' => $idEstudiante, 'id_tutor' => $idTutorAnterior],
+                    function () use ($conexion, $idEstudiante, $idTutorAnterior): bool {
+                        $stmt = $conexion->prepare(
+                            'UPDATE estudiante_tutor SET es_contacto_principal = FALSE
+                             WHERE id_estudiante = ? AND id_tutor = ?'
+                        );
+                        $stmt->bind_param('ii', $idEstudiante, $idTutorAnterior);
+                        $stmt->execute();
+                        $stmt->close();
+                        return true;
+                    },
+                    true
+                );
+            }
         } else {
             // Si era el único contacto principal, no dejar sin principal: solo aplicar si hay otros
             $stmt = $conexion->prepare(
@@ -77,15 +100,26 @@ try {
             }
         }
 
-        $stmt = $conexion->prepare(
-            'INSERT INTO estudiante_tutor (id_estudiante, id_tutor, parentesco, es_contacto_principal, vive_con_estudiante)
-             VALUES (?, ?, ?, ?, ?)'
-        );
         $principal = $esContactoPrincipal ? 1 : 0;
         $vive = $viveConEstudiante ? 1 : 0;
-        $stmt->bind_param('iisii', $idEstudiante, $idTutor, $parentesco, $principal, $vive);
-        $stmt->execute();
-        $stmt->close();
+        ejecutarMutacionAuditada(
+            $conexion,
+            'estudiante_tutor',
+            'INSERT',
+            ['id_estudiante' => $idEstudiante, 'id_tutor' => $idTutor],
+            function () use ($conexion, $idEstudiante, $idTutor, $parentesco, $principal, $vive): bool {
+                $stmt = $conexion->prepare(
+                    'INSERT INTO estudiante_tutor
+                        (id_estudiante, id_tutor, parentesco, es_contacto_principal, vive_con_estudiante)
+                     VALUES (?, ?, ?, ?, ?)'
+                );
+                $stmt->bind_param('iisii', $idEstudiante, $idTutor, $parentesco, $principal, $vive);
+                $stmt->execute();
+                $stmt->close();
+                return true;
+            },
+            true
+        );
 
         $conexion->commit();
     } catch (Throwable $e) {

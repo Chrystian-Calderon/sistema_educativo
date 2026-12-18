@@ -57,13 +57,21 @@ try {
         respuestaJson(false, 'La materia ya está asignada en ese curso-paralelo.', null, 422);
     }
 
-    $stmt = $conexion->prepare(
-        'UPDATE asignacion_materias SET id_materia = ?, id_docente = ?, horas_semanales = ?
-         WHERE id_asignacion = ?'
-    );
-    $stmt->bind_param('iiii', $idMateria, $idDocente, $horas, $id);
-    $stmt->execute();
-    $stmt->close();
+    $actualizado = ejecutarMutacionAuditada($conexion, 'asignacion_materias', 'UPDATE', $id, function () use (
+        $conexion, $idMateria, $idDocente, $horas, $id
+    ): bool {
+        $stmt = $conexion->prepare(
+            'UPDATE asignacion_materias SET id_materia = ?, id_docente = ?, horas_semanales = ?
+             WHERE id_asignacion = ?'
+        );
+        $stmt->bind_param('iiii', $idMateria, $idDocente, $horas, $id);
+        $stmt->execute();
+        $stmt->close();
+        return true;
+    });
+    if ($actualizado === null) {
+        respuestaJson(false, 'No se encontró la asignación.', null, 404);
+    }
 
     respuestaJson(true, 'Asignación actualizada correctamente.');
 } catch (mysqli_sql_exception $e) {

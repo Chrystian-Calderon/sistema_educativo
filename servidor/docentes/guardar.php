@@ -53,26 +53,32 @@ try {
 
     $fecha = $fechaContratacion !== '' ? $fechaContratacion : null;
 
-    $stmt = $conexion->prepare(
-        'INSERT INTO docentes (ci, nombres, apellido_paterno, apellido_materno, especialidad,
-         telefono, correo, estado, fecha_contratacion)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
-    );
-    $stmt->bind_param(
-        'sssssssss',
-        $ci,
-        $nombres,
-        $apellidoPaterno,
-        $apellidoMaterno,
-        $especialidad,
-        $telefono,
-        $correo,
-        $estado,
-        $fecha
-    );
-    $stmt->execute();
-    $id = $conexion->insert_id;
-    $stmt->close();
+    $id = ejecutarMutacionAuditada($conexion, 'docentes', 'INSERT', null, function () use (
+        $conexion, $ci, $nombres, $apellidoPaterno, $apellidoMaterno,
+        $especialidad, $telefono, $correo, $estado, $fecha
+    ): int {
+        $stmt = $conexion->prepare(
+            'INSERT INTO docentes (ci, nombres, apellido_paterno, apellido_materno, especialidad,
+             telefono, correo, estado, fecha_contratacion)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->bind_param(
+            'sssssssss',
+            $ci,
+            $nombres,
+            $apellidoPaterno,
+            $apellidoMaterno,
+            $especialidad,
+            $telefono,
+            $correo,
+            $estado,
+            $fecha
+        );
+        $stmt->execute();
+        $id = $conexion->insert_id;
+        $stmt->close();
+        return $id;
+    });
 
     respuestaJson(true, 'Docente registrado correctamente.', ['id_docente' => (int) $id]);
 } catch (mysqli_sql_exception $e) {

@@ -35,37 +35,36 @@ try {
         respuestaJson(false, 'Otro tutor ya tiene ese CI.', null, 422);
     }
 
-    $stmt = $conexion->prepare(
-        'UPDATE tutores SET ci = ?, nombres = ?, apellido_paterno = ?, apellido_materno = ?,
-         telefono_principal = ?, telefono_secundario = ?, correo = ?, ocupacion = ?, direccion = ?
-         WHERE id_tutor = ?'
-    );
-    $stmt->bind_param(
-        'sssssssssi',
-        $ci,
-        $nombres,
-        $apellidoPaterno,
-        $apellidoMaterno,
-        $telefonoPrincipal,
-        $telefonoSecundario,
-        $correo,
-        $ocupacion,
-        $direccion,
-        $id
-    );
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
-
-    if ($afectadas <= 0) {
-        $stmt = $conexion->prepare('SELECT COUNT(*) AS n FROM tutores WHERE id_tutor = ?');
-        $stmt->bind_param('i', $id);
+    $afectadas = ejecutarMutacionAuditada($conexion, 'tutores', 'UPDATE', $id, function () use (
+        $conexion, $ci, $nombres, $apellidoPaterno, $apellidoMaterno,
+        $telefonoPrincipal, $telefonoSecundario, $correo, $ocupacion, $direccion, $id
+    ): int {
+        $stmt = $conexion->prepare(
+            'UPDATE tutores SET ci = ?, nombres = ?, apellido_paterno = ?, apellido_materno = ?,
+             telefono_principal = ?, telefono_secundario = ?, correo = ?, ocupacion = ?, direccion = ?
+             WHERE id_tutor = ?'
+        );
+        $stmt->bind_param(
+            'sssssssssi',
+            $ci,
+            $nombres,
+            $apellidoPaterno,
+            $apellidoMaterno,
+            $telefonoPrincipal,
+            $telefonoSecundario,
+            $correo,
+            $ocupacion,
+            $direccion,
+            $id
+        );
         $stmt->execute();
-        $existe = (int) $stmt->get_result()->fetch_assoc()['n'];
+        $afectadas = $stmt->affected_rows;
         $stmt->close();
-        if ($existe === 0) {
-            respuestaJson(false, 'No se encontró el tutor a actualizar.', null, 404);
-        }
+        return $afectadas;
+    });
+
+    if ($afectadas === null) {
+        respuestaJson(false, 'No se encontró el tutor a actualizar.', null, 404);
     }
 
     respuestaJson(true, 'Tutor actualizado correctamente.');

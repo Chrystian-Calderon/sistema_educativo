@@ -3,11 +3,11 @@ declare(strict_types=1);
 require_once appPath('servidor/config/database.php');
 require_once appPath('servidor/helpers/respuesta.php');
 require_once appPath('servidor/helpers/auth.php');
-require_once appPath('servidor/helpers/error_procedimiento.php');
 
 requiereRol(['ADMIN', 'SECRETARIA'], true);
 
 $conexion = conectar();
+$bloqueoGestionActiva = false;
 
 try {
     $datos = json_decode(file_get_contents('php://input'), true);
@@ -36,15 +36,74 @@ try {
         respuestaJson(false, 'Estado no válido.', null, 422);
     }
 
-    $stmt = $conexion->prepare('CALL sp_actualizar_gestion(?, ?, ?, ?, ?)');
-    $stmt->bind_param('iisss', $id, $anio, $fechaInicio, $fechaFin, $estado);
+    $stmt = $conexion->prepare("SELECT GET_LOCK('colegio_gestion_activa', 10) AS adquirido");
     $stmt->execute();
+    $bloqueo = (int) $stmt->get_result()->fetch_assoc()['adquirido'];
     $stmt->close();
+    if ($bloqueo !== 1) {
+        respuestaJson(false, 'No se pudo completar la operación concurrente. Inténtelo nuevamente.', null, 409);
+    }
+    $bloqueoGestionActiva = true;
+
+    $conexion->begin_transaction();
+    $stmt = $conexion->prepare('SELECT id_gestion FROM gestiones WHERE id_gestion = ? LIMIT 1 FOR UPDATE');
+    $stmt->bind_param('i', $id);
+    $stmt->execute();
+    $gestion = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    if ($gestion === null) {
+        $conexion->rollback();
+        $conexion->query("SELECT RELEASE_LOCK('colegio_gestion_activa')");
+        $bloqueoGestionActiva = false;
+        respuestaJson(false, 'No se encontró la gestión.', null, 404);
+    }
+
+    $stmt = $conexion->prepare(
+        "SELECT id_gestion FROM gestiones
+         WHERE estado = 'ACTIVA' AND id_gestion <> ? LIMIT 1 FOR UPDATE"
+    );
+    $stmt->bind_param('i', $id);
+    $stmt->execute();
+    $otraGestionActiva = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    if ($estado === 'ACTIVA' && $otraGestionActiva !== null) {
+        $conexion->rollback();
+        $conexion->query("SELECT RELEASE_LOCK('colegio_gestion_activa')");
+        $bloqueoGestionActiva = false;
+        respuestaJson(false, 'Ya existe otra gestión ACTIVA.', null, 422);
+    }
+
+    $actualizada = ejecutarMutacionAuditada($conexion, 'gestiones', 'UPDATE', $id, function () use (
+        $conexion, $anio, $fechaInicio, $fechaFin, $estado, $id
+    ): bool {
+        $stmt = $conexion->prepare(
+            'UPDATE gestiones
+             SET anio = ?, fecha_inicio = ?, fecha_fin = ?, estado = ?
+             WHERE id_gestion = ?'
+        );
+        $stmt->bind_param('isssi', $anio, $fechaInicio, $fechaFin, $estado, $id);
+        $stmt->execute();
+        $stmt->close();
+        return true;
+    }, true);
+    if ($actualizada === null) {
+        $conexion->rollback();
+        $conexion->query("SELECT RELEASE_LOCK('colegio_gestion_activa')");
+        $bloqueoGestionActiva = false;
+        respuestaJson(false, 'No se encontró la gestión.', null, 404);
+    }
+
+    $conexion->commit();
+    $conexion->query("SELECT RELEASE_LOCK('colegio_gestion_activa')");
+    $bloqueoGestionActiva = false;
 
     respuestaJson(true, 'Gestión actualizada correctamente.');
 } catch (mysqli_sql_exception $e) {
-    if (respuestaErrorProcedimiento($e)) {
-        return;
+    if ($conexion->server_status & MYSQLI_SERVER_STATUS_IN_TRANS) {
+        $conexion->rollback();
+    }
+    if ($bloqueoGestionActiva) {
+        $conexion->query("SELECT RELEASE_LOCK('colegio_gestion_activa')");
     }
     if ((int) $e->getCode() === 1062) {
         respuestaJson(false, 'Ya existe una gestión para ese año.', null, 422);
@@ -52,6 +111,12 @@ try {
     error_log('Error al actualizar gestión: ' . $e->getMessage());
     respuestaJson(false, 'Error al actualizar la gestión.', null, 500);
 } catch (Throwable $e) {
+    if ($conexion->server_status & MYSQLI_SERVER_STATUS_IN_TRANS) {
+        $conexion->rollback();
+    }
+    if ($bloqueoGestionActiva) {
+        $conexion->query("SELECT RELEASE_LOCK('colegio_gestion_activa')");
+    }
     error_log('Error al actualizar gestión: ' . $e->getMessage());
     respuestaJson(false, 'Error al actualizar la gestión.', null, 500);
 } finally {

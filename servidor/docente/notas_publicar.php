@@ -3,7 +3,6 @@ declare(strict_types=1);
 require_once appPath('servidor/config/database.php');
 require_once appPath('servidor/helpers/respuesta.php');
 require_once appPath('servidor/helpers/auth.php');
-require_once appPath('servidor/helpers/error_procedimiento.php');
 require_once appPath('servidor/docente/helpers.php');
 
 requiereRol(['DOCENTE'], true);
@@ -70,18 +69,36 @@ try {
         respuestaJson(false, 'No hay notas en BORRADOR para publicar.', null, 404);
     }
 
-    // Publicar de forma transaccional y recalcular la nota en MariaDB.
+    // Publicar de forma transaccional y recalcular la nota final.
     $conexion->begin_transaction();
     $publicadas = 0;
     foreach ($objetivos as $nota) {
         $idNota = (int) $nota['id_nota_trimestral'];
-        $stmtPublicar = $conexion->prepare('CALL sp_publicar_nota(?, ?)');
-        $stmtPublicar->bind_param('ii', $idDocente, $idNota);
-        $stmtPublicar->execute();
-        $resultado = $stmtPublicar->get_result();
-        $publicadas += (int) $resultado->fetch_assoc()['changed'];
-        $resultado->free();
-        $stmtPublicar->close();
+        $idM = (int) $nota['id_matricula'];
+        $notaFinal = calcularNotaFinal(
+            $conexion,
+            $idM,
+            $idAsignacion,
+            $idTrimestre,
+            (float) $nota['nota_final_trimestre']
+        );
+        $cambiada = ejecutarMutacionAuditada($conexion, 'notas_trimestrales', 'UPDATE', $idNota, function () use (
+            $conexion, $idNota, $notaFinal
+        ): bool {
+            $stmt = $conexion->prepare(
+                "UPDATE notas_trimestrales
+                 SET nota_final_trimestre = ?, estado = 'PUBLICADA', fecha_cierre = NOW()
+                 WHERE id_nota_trimestral = ? AND estado = 'BORRADOR'"
+            );
+            $stmt->bind_param('di', $notaFinal, $idNota);
+            $stmt->execute();
+            $actualizada = $stmt->affected_rows > 0;
+            $stmt->close();
+            return $actualizada;
+        }, true);
+        if ($cambiada !== false && $cambiada !== null) {
+            $publicadas++;
+        }
     }
     $conexion->commit();
 
@@ -89,14 +106,15 @@ try {
         'publicadas' => $publicadas,
     ]);
 } catch (mysqli_sql_exception $e) {
-    $conexion->rollback();
-    if (respuestaErrorProcedimiento($e)) {
-        return;
+    if ($conexion->server_status & MYSQLI_SERVER_STATUS_IN_TRANS) {
+        $conexion->rollback();
     }
     error_log('Error al publicar notas: ' . $e->getMessage());
     respuestaJson(false, 'Error al publicar las notas.', null, 500);
 } catch (Throwable $e) {
-    $conexion->rollback();
+    if ($conexion->server_status & MYSQLI_SERVER_STATUS_IN_TRANS) {
+        $conexion->rollback();
+    }
     error_log('Error al publicar notas: ' . $e->getMessage());
     respuestaJson(false, 'Error al publicar las notas.', null, 500);
 } finally {

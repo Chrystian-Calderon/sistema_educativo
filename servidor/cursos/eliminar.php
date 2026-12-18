@@ -16,13 +16,16 @@ try {
         respuestaJson(false, 'Identificador de curso no válido.', null, 422);
     }
 
-    $stmt = $conexion->prepare('DELETE FROM cursos_paralelos WHERE id_curso_paralelo = ?');
-    $stmt->bind_param('i', $id);
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
+    $afectadas = ejecutarMutacionAuditada($conexion, 'cursos_paralelos', 'DELETE', $id, function () use ($conexion, $id): int {
+        $stmt = $conexion->prepare('DELETE FROM cursos_paralelos WHERE id_curso_paralelo = ?');
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        $afectadas = $stmt->affected_rows;
+        $stmt->close();
+        return $afectadas;
+    });
 
-    if ($afectadas <= 0) {
+    if ($afectadas === null) {
         respuestaJson(false, 'No se encontró el curso a eliminar.', null, 404);
     }
 

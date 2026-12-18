@@ -16,13 +16,16 @@ try {
         respuestaJson(false, 'Identificador de estudiante no válido.', null, 422);
     }
 
-    $stmt = $conexion->prepare('DELETE FROM estudiantes WHERE id_estudiante = ?');
-    $stmt->bind_param('i', $id);
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
+    $afectadas = ejecutarMutacionAuditada($conexion, 'estudiantes', 'DELETE', $id, function () use ($conexion, $id): int {
+        $stmt = $conexion->prepare('DELETE FROM estudiantes WHERE id_estudiante = ?');
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        $afectadas = $stmt->affected_rows;
+        $stmt->close();
+        return $afectadas;
+    });
 
-    if ($afectadas <= 0) {
+    if ($afectadas === null) {
         respuestaJson(false, 'No se encontró el estudiante a eliminar.', null, 404);
     }
 

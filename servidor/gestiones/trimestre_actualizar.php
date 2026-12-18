@@ -3,7 +3,6 @@ declare(strict_types=1);
 require_once appPath('servidor/config/database.php');
 require_once appPath('servidor/helpers/respuesta.php');
 require_once appPath('servidor/helpers/auth.php');
-require_once appPath('servidor/helpers/error_procedimiento.php');
 
 requiereRol(['ADMIN', 'SECRETARIA'], true);
 
@@ -31,10 +30,25 @@ try {
         respuestaJson(false, 'Estado de trimestre no válido.', null, 422);
     }
 
-    $stmt = $conexion->prepare('CALL sp_actualizar_trimestre(?, ?, ?, ?)');
-    $stmt->bind_param('isss', $idTrimestre, $fechaInicio, $fechaFin, $estado);
-    $stmt->execute();
-    $stmt->close();
+    $actualizado = ejecutarMutacionAuditada(
+        $conexion,
+        'trimestres',
+        'UPDATE',
+        $idTrimestre,
+        function () use ($conexion, $idTrimestre, $fechaInicio, $fechaFin, $estado): bool {
+            $stmt = $conexion->prepare(
+                'UPDATE trimestres SET fecha_inicio = ?, fecha_fin = ?, estado = ?
+                 WHERE id_trimestre = ?'
+            );
+            $stmt->bind_param('sssi', $fechaInicio, $fechaFin, $estado, $idTrimestre);
+            $stmt->execute();
+            $stmt->close();
+            return true;
+        }
+    );
+    if ($actualizado === null) {
+        respuestaJson(false, 'No se encontró el trimestre.', null, 404);
+    }
 
     $mensaje = $estado === 'CERRADO'
         ? 'Trimestre cerrado. Las calificaciones quedan inmodificables (RNF-05).'
@@ -42,9 +56,6 @@ try {
 
     respuestaJson(true, $mensaje);
 } catch (mysqli_sql_exception $e) {
-    if (respuestaErrorProcedimiento($e)) {
-        return;
-    }
     error_log('Error al actualizar trimestre: ' . $e->getMessage());
     respuestaJson(false, 'Error al actualizar el trimestre.', null, 500);
 } catch (Throwable $e) {

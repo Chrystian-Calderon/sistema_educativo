@@ -3,7 +3,6 @@ declare(strict_types=1);
 require_once appPath('servidor/config/database.php');
 require_once appPath('servidor/helpers/respuesta.php');
 require_once appPath('servidor/helpers/auth.php');
-require_once appPath('servidor/helpers/error_procedimiento.php');
 require_once appPath('servidor/docente/helpers.php');
 
 requiereRol(['DOCENTE'], true);
@@ -143,18 +142,43 @@ try {
     foreach ($lote as $item) {
         foreach ($item['detalles'] as $idCriterio => $valor) {
             $idM = $item['matricula'];
-            $stmtDetalle = $conexion->prepare('CALL sp_guardar_detalle_nota(?, ?, ?, ?, ?, ?)');
-            $stmtDetalle->bind_param(
-                'iiiiid',
-                $idDocente,
-                $idM,
-                $idAsignacion,
-                $idTrimestre,
-                $idCriterio,
-                $valor
+            $stmtDetalle = $conexion->prepare(
+                'SELECT id_detalle_nota FROM detalle_notas
+                 WHERE id_matricula = ? AND id_criterio = ? LIMIT 1 FOR UPDATE'
             );
+            $stmtDetalle->bind_param('ii', $idM, $idCriterio);
             $stmtDetalle->execute();
+            $detalleExistente = $stmtDetalle->get_result()->fetch_assoc();
             $stmtDetalle->close();
+
+            if ($detalleExistente === null) {
+                ejecutarMutacionAuditada($conexion, 'detalle_notas', 'INSERT', null, function () use (
+                    $conexion, $idM, $idCriterio, $valor
+                ): int {
+                    $stmt = $conexion->prepare(
+                        'INSERT INTO detalle_notas (id_matricula, id_criterio, nota_obtenida)
+                         VALUES (?, ?, ?)'
+                    );
+                    $stmt->bind_param('iid', $idM, $idCriterio, $valor);
+                    $stmt->execute();
+                    $id = $conexion->insert_id;
+                    $stmt->close();
+                    return $id;
+                }, true);
+            } else {
+                $idDetalle = (int) $detalleExistente['id_detalle_nota'];
+                ejecutarMutacionAuditada($conexion, 'detalle_notas', 'UPDATE', $idDetalle, function () use (
+                    $conexion, $idDetalle, $valor
+                ): bool {
+                    $stmt = $conexion->prepare(
+                        'UPDATE detalle_notas SET nota_obtenida = ? WHERE id_detalle_nota = ?'
+                    );
+                    $stmt->bind_param('di', $valor, $idDetalle);
+                    $stmt->execute();
+                    $stmt->close();
+                    return true;
+                }, true);
+            }
         }
 
         $notaFinal = calcularNotaFinal(
@@ -166,24 +190,66 @@ try {
         );
 
         $idM = $item['matricula'];
-        $stmtNota = $conexion->prepare('CALL sp_guardar_nota_borrador(?, ?, ?, ?, ?)');
-        $stmtNota->bind_param('iiiid', $idDocente, $idM, $idAsignacion, $idTrimestre, $notaFinal);
+        $stmtNota = $conexion->prepare(
+            'SELECT id_nota_trimestral, estado FROM notas_trimestrales
+             WHERE id_matricula = ? AND id_asignacion = ? AND id_trimestre = ?
+             LIMIT 1 FOR UPDATE'
+        );
+        $stmtNota->bind_param('iii', $idM, $idAsignacion, $idTrimestre);
         $stmtNota->execute();
+        $notaExistente = $stmtNota->get_result()->fetch_assoc();
         $stmtNota->close();
+        if ($notaExistente !== null && $notaExistente['estado'] === 'PUBLICADA') {
+            $conexion->rollback();
+            respuestaJson(false, 'La nota ya fue publicada y no se puede modificar.', null, 409);
+        }
+
+        if ($notaExistente === null) {
+            ejecutarMutacionAuditada($conexion, 'notas_trimestrales', 'INSERT', null, function () use (
+                $conexion, $idM, $idAsignacion, $idTrimestre, $notaFinal
+            ): int {
+                $stmt = $conexion->prepare(
+                    "INSERT INTO notas_trimestrales
+                        (id_matricula, id_asignacion, id_trimestre, nota_final_trimestre, estado)
+                     VALUES (?, ?, ?, ?, 'BORRADOR')"
+                );
+                $stmt->bind_param('iiid', $idM, $idAsignacion, $idTrimestre, $notaFinal);
+                $stmt->execute();
+                $id = $conexion->insert_id;
+                $stmt->close();
+                return $id;
+            }, true);
+        } else {
+            $idNota = (int) $notaExistente['id_nota_trimestral'];
+            ejecutarMutacionAuditada($conexion, 'notas_trimestrales', 'UPDATE', $idNota, function () use (
+                $conexion, $idM, $idAsignacion, $idTrimestre, $notaFinal, $idNota
+            ): bool {
+                $stmt = $conexion->prepare(
+                    "UPDATE notas_trimestrales
+                     SET nota_final_trimestre = ?, estado = 'BORRADOR'
+                     WHERE id_nota_trimestral = ?"
+                );
+                $stmt->bind_param('di', $notaFinal, $idNota);
+                $stmt->execute();
+                $stmt->close();
+                return true;
+            }, true);
+        }
     }
 
     $conexion->commit();
 
     respuestaJson(true, 'Notas guardadas como BORRADOR.', ['guardadas' => count($lote)]);
 } catch (mysqli_sql_exception $e) {
-    $conexion->rollback();
-    if (respuestaErrorProcedimiento($e)) {
-        return;
+    if ($conexion->server_status & MYSQLI_SERVER_STATUS_IN_TRANS) {
+        $conexion->rollback();
     }
     error_log('Error al guardar notas: ' . $e->getMessage());
     respuestaJson(false, 'Error al guardar las notas.', null, 500);
 } catch (Throwable $e) {
-    $conexion->rollback();
+    if ($conexion->server_status & MYSQLI_SERVER_STATUS_IN_TRANS) {
+        $conexion->rollback();
+    }
     error_log('Error al guardar notas: ' . $e->getMessage());
     respuestaJson(false, 'Error al guardar las notas.', null, 500);
 } finally {

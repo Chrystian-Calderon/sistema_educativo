@@ -57,38 +57,37 @@ try {
         }
     }
 
-    $stmt = $conexion->prepare(
-        'UPDATE estudiantes SET codigo_rude = ?, ci = ?, nombres = ?, apellido_paterno = ?, apellido_materno = ?,
-         fecha_nacimiento = ?, genero = ?, direccion = ?, telefono_emergencia = ?, estado = ?
-         WHERE id_estudiante = ?'
-    );
-    $stmt->bind_param(
-        'ssssssssssi',
-        $codigoRude,
-        $ci,
-        $nombres,
-        $apellidoPaterno,
-        $apellidoMaterno,
-        $fechaNacimiento,
-        $genero,
-        $direccion,
-        $telefonoEmergencia,
-        $estado,
-        $id
-    );
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
-
-    if ($afectadas <= 0) {
-        $stmt = $conexion->prepare('SELECT COUNT(*) AS n FROM estudiantes WHERE id_estudiante = ?');
-        $stmt->bind_param('i', $id);
+    $afectadas = ejecutarMutacionAuditada($conexion, 'estudiantes', 'UPDATE', $id, function () use (
+        $conexion, $codigoRude, $ci, $nombres, $apellidoPaterno, $apellidoMaterno,
+        $fechaNacimiento, $genero, $direccion, $telefonoEmergencia, $estado, $id
+    ): int {
+        $stmt = $conexion->prepare(
+            'UPDATE estudiantes SET codigo_rude = ?, ci = ?, nombres = ?, apellido_paterno = ?, apellido_materno = ?,
+             fecha_nacimiento = ?, genero = ?, direccion = ?, telefono_emergencia = ?, estado = ?
+             WHERE id_estudiante = ?'
+        );
+        $stmt->bind_param(
+            'ssssssssssi',
+            $codigoRude,
+            $ci,
+            $nombres,
+            $apellidoPaterno,
+            $apellidoMaterno,
+            $fechaNacimiento,
+            $genero,
+            $direccion,
+            $telefonoEmergencia,
+            $estado,
+            $id
+        );
         $stmt->execute();
-        $existe = (int) $stmt->get_result()->fetch_assoc()['n'];
+        $afectadas = $stmt->affected_rows;
         $stmt->close();
-        if ($existe === 0) {
-            respuestaJson(false, 'No se encontró el estudiante a actualizar.', null, 404);
-        }
+        return $afectadas;
+    });
+
+    if ($afectadas === null) {
+        respuestaJson(false, 'No se encontró el estudiante a actualizar.', null, 404);
     }
 
     respuestaJson(true, 'Estudiante actualizado correctamente.');

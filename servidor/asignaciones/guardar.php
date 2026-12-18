@@ -64,14 +64,19 @@ try {
         respuestaJson(false, 'La materia ya está asignada en ese curso-paralelo.', null, 422);
     }
 
-    $stmt = $conexion->prepare(
-        'INSERT INTO asignacion_materias (id_curso_paralelo, id_materia, id_docente, horas_semanales)
-         VALUES (?, ?, ?, ?)'
-    );
-    $stmt->bind_param('iiii', $idCurso, $idMateria, $idDocente, $horas);
-    $stmt->execute();
-    $id = $conexion->insert_id;
-    $stmt->close();
+    $id = ejecutarMutacionAuditada($conexion, 'asignacion_materias', 'INSERT', null, function () use (
+        $conexion, $idCurso, $idMateria, $idDocente, $horas
+    ): int {
+        $stmt = $conexion->prepare(
+            'INSERT INTO asignacion_materias (id_curso_paralelo, id_materia, id_docente, horas_semanales)
+             VALUES (?, ?, ?, ?)'
+        );
+        $stmt->bind_param('iiii', $idCurso, $idMateria, $idDocente, $horas);
+        $stmt->execute();
+        $id = $conexion->insert_id;
+        $stmt->close();
+        return $id;
+    });
 
     respuestaJson(true, 'Asignación registrada correctamente.', ['id_asignacion' => (int) $id]);
 } catch (mysqli_sql_exception $e) {

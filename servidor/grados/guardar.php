@@ -40,11 +40,14 @@ try {
         respuestaJson(false, 'Ya existe un grado con ese nombre en el nivel seleccionado.', null, 422);
     }
 
-    $stmt = $conexion->prepare('INSERT INTO grados (id_nivel, nombre, orden) VALUES (?, ?, ?)');
-    $stmt->bind_param('isi', $idNivel, $nombre, $orden);
-    $stmt->execute();
-    $id = $conexion->insert_id;
-    $stmt->close();
+    $id = ejecutarMutacionAuditada($conexion, 'grados', 'INSERT', null, function () use ($conexion, $idNivel, $nombre, $orden): int {
+        $stmt = $conexion->prepare('INSERT INTO grados (id_nivel, nombre, orden) VALUES (?, ?, ?)');
+        $stmt->bind_param('isi', $idNivel, $nombre, $orden);
+        $stmt->execute();
+        $id = $conexion->insert_id;
+        $stmt->close();
+        return $id;
+    });
 
     respuestaJson(true, 'Grado registrado correctamente.', ['id_grado' => $id]);
 } catch (mysqli_sql_exception $e) {

@@ -54,25 +54,34 @@ try {
 
     $fecha = $fechaContratacion !== '' ? $fechaContratacion : null;
 
-    $stmt = $conexion->prepare(
-        'UPDATE docentes SET ci = ?, nombres = ?, apellido_paterno = ?, apellido_materno = ?, especialidad = ?,
-         telefono = ?, correo = ?, estado = ?, fecha_contratacion = ? WHERE id_docente = ?'
-    );
-    $stmt->bind_param(
-        'sssssssssi',
-        $ci,
-        $nombres,
-        $apellidoPaterno,
-        $apellidoMaterno,
-        $especialidad,
-        $telefono,
-        $correo,
-        $estado,
-        $fecha,
-        $id
-    );
-    $stmt->execute();
-    $stmt->close();
+    $actualizado = ejecutarMutacionAuditada($conexion, 'docentes', 'UPDATE', $id, function () use (
+        $conexion, $ci, $nombres, $apellidoPaterno, $apellidoMaterno,
+        $especialidad, $telefono, $correo, $estado, $fecha, $id
+    ): bool {
+        $stmt = $conexion->prepare(
+            'UPDATE docentes SET ci = ?, nombres = ?, apellido_paterno = ?, apellido_materno = ?, especialidad = ?,
+             telefono = ?, correo = ?, estado = ?, fecha_contratacion = ? WHERE id_docente = ?'
+        );
+        $stmt->bind_param(
+            'sssssssssi',
+            $ci,
+            $nombres,
+            $apellidoPaterno,
+            $apellidoMaterno,
+            $especialidad,
+            $telefono,
+            $correo,
+            $estado,
+            $fecha,
+            $id
+        );
+        $stmt->execute();
+        $stmt->close();
+        return true;
+    });
+    if ($actualizado === null) {
+        respuestaJson(false, 'No se encontró el docente a actualizar.', null, 404);
+    }
 
     respuestaJson(true, 'Docente actualizado correctamente.');
 } catch (mysqli_sql_exception $e) {

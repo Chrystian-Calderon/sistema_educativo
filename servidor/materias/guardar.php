@@ -33,11 +33,14 @@ try {
         }
     }
 
-    $stmt = $conexion->prepare('INSERT INTO materias (codigo, nombre, area) VALUES (?, ?, ?)');
-    $stmt->bind_param('sss', $codigo, $nombre, $area);
-    $stmt->execute();
-    $id = $conexion->insert_id;
-    $stmt->close();
+    $id = ejecutarMutacionAuditada($conexion, 'materias', 'INSERT', null, function () use ($conexion, $codigo, $nombre, $area): int {
+        $stmt = $conexion->prepare('INSERT INTO materias (codigo, nombre, area) VALUES (?, ?, ?)');
+        $stmt->bind_param('sss', $codigo, $nombre, $area);
+        $stmt->execute();
+        $id = $conexion->insert_id;
+        $stmt->close();
+        return $id;
+    });
 
     respuestaJson(true, 'Materia registrada correctamente.', ['id_materia' => (int) $id]);
 } catch (mysqli_sql_exception $e) {

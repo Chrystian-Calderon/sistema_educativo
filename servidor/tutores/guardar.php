@@ -34,26 +34,32 @@ try {
         respuestaJson(false, 'Ya existe un tutor con el CI ' . $ci . '.', null, 422);
     }
 
-    $stmt = $conexion->prepare(
-        'INSERT INTO tutores (ci, nombres, apellido_paterno, apellido_materno,
-         telefono_principal, telefono_secundario, correo, ocupacion, direccion)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
-    );
-    $stmt->bind_param(
-        'sssssssss',
-        $ci,
-        $nombres,
-        $apellidoPaterno,
-        $apellidoMaterno,
-        $telefonoPrincipal,
-        $telefonoSecundario,
-        $correo,
-        $ocupacion,
-        $direccion
-    );
-    $stmt->execute();
-    $id = $conexion->insert_id;
-    $stmt->close();
+    $id = ejecutarMutacionAuditada($conexion, 'tutores', 'INSERT', null, function () use (
+        $conexion, $ci, $nombres, $apellidoPaterno, $apellidoMaterno,
+        $telefonoPrincipal, $telefonoSecundario, $correo, $ocupacion, $direccion
+    ): int {
+        $stmt = $conexion->prepare(
+            'INSERT INTO tutores (ci, nombres, apellido_paterno, apellido_materno,
+             telefono_principal, telefono_secundario, correo, ocupacion, direccion)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->bind_param(
+            'sssssssss',
+            $ci,
+            $nombres,
+            $apellidoPaterno,
+            $apellidoMaterno,
+            $telefonoPrincipal,
+            $telefonoSecundario,
+            $correo,
+            $ocupacion,
+            $direccion
+        );
+        $stmt->execute();
+        $id = $conexion->insert_id;
+        $stmt->close();
+        return $id;
+    });
 
     respuestaJson(true, 'Tutor registrado correctamente.', ['id_tutor' => (int) $id]);
 } catch (mysqli_sql_exception $e) {

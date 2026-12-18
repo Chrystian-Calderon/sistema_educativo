@@ -16,13 +16,16 @@ try {
         respuestaJson(false, 'Identificador de gestión no válido.', null, 422);
     }
 
-    $stmt = $conexion->prepare('DELETE FROM gestiones WHERE id_gestion = ?');
-    $stmt->bind_param('i', $id);
-    $stmt->execute();
-    $afectadas = $stmt->affected_rows;
-    $stmt->close();
+    $afectadas = ejecutarMutacionAuditada($conexion, 'gestiones', 'DELETE', $id, function () use ($conexion, $id): int {
+        $stmt = $conexion->prepare('DELETE FROM gestiones WHERE id_gestion = ?');
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        $afectadas = $stmt->affected_rows;
+        $stmt->close();
+        return $afectadas;
+    });
 
-    if ($afectadas <= 0) {
+    if ($afectadas === null) {
         respuestaJson(false, 'No se encontró la gestión a eliminar.', null, 404);
     }
 
