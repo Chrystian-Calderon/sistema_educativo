@@ -15,31 +15,28 @@ $basePagina = url('/gestiones') . '?' . http_build_query($qs);
 ?>
 <div class="container-fluid py-3 colegio-page">
   <div class="page-head">
-    <div>
-      <h3><i class="fas fa-calendar me-2"></i>Gestiones Escolares</h3>
-      <p>Ciclos escolares anuales con sus tres trimestres (RF-01).</p>
-    </div>
+    <form class="filtros-bar" method="get" action="<?= url('/gestiones') ?>">
+      <input type="text" name="buscar" class="form-control" style="max-width: 180px;"
+             placeholder="Año (ej: 2026)..." value="<?= htmlspecialchars($buscar ?? '') ?>">
+      <select name="estado" class="form-select" style="max-width: 220px;">
+        <option value="">Todos los estados</option>
+        <?php foreach (['PLANIFICACION', 'ACTIVA', 'CERRADA'] as $est): ?>
+          <option value="<?= $est ?>" <?= ($estado ?? '') === $est ? 'selected' : '' ?>><?= $est ?></option>
+        <?php endforeach; ?>
+      </select>
+      <button type="submit" class="btn btn-primary"><i class="fas fa-search me-1"></i>Filtrar</button>
+      <?php if (($buscar ?? '') !== '' || ($estado ?? '') !== ''): ?>
+        <a href="<?= url('/gestiones') ?>" class="btn btn-outline-secondary">
+          <i class="fas fa-times me-1"></i>Limpiar
+        </a>
+      <?php endif; ?>
+    </form>
+  
     <a href="<?= url('/gestiones/nuevo') ?>" class="btn btn-primary">
       <i class="fas fa-plus me-2"></i>Nueva Gestión
     </a>
   </div>
 
-  <form class="filtros-bar" method="get" action="<?= url('/gestiones') ?>">
-    <input type="text" name="buscar" class="form-control" style="max-width: 180px;"
-           placeholder="Año (ej: 2026)..." value="<?= htmlspecialchars($buscar ?? '') ?>">
-    <select name="estado" class="form-select" style="max-width: 220px;">
-      <option value="">Todos los estados</option>
-      <?php foreach (['PLANIFICACION', 'ACTIVA', 'CERRADA'] as $est): ?>
-        <option value="<?= $est ?>" <?= ($estado ?? '') === $est ? 'selected' : '' ?>><?= $est ?></option>
-      <?php endforeach; ?>
-    </select>
-    <button type="submit" class="btn btn-primary"><i class="fas fa-search me-1"></i>Filtrar</button>
-    <?php if (($buscar ?? '') !== '' || ($estado ?? '') !== ''): ?>
-      <a href="<?= url('/gestiones') ?>" class="btn btn-outline-secondary">
-        <i class="fas fa-times me-1"></i>Limpiar
-      </a>
-    <?php endif; ?>
-  </form>
 
   <div class="table-responsive">
     <table class="table table-hover table-bordered align-middle text-center">

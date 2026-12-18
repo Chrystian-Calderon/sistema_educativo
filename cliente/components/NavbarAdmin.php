@@ -3,7 +3,7 @@ function renderNavbarAdmin(bool $sidebarVisible, string $pageTitle = ''): void {
   $toggleIcon = $sidebarVisible ? 'fa-xmark' : 'fa-bars';
 ?>
   <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
-      <div class="container-fluid d-flex align-items-center">
+      <div class="container-fluid d-flex align-items-center p-0">
         <button id="sidebarToggle" class="me-3 btn sidebar-toggle-desktop" aria-label="<?= $sidebarVisible ? 'Ocultar menú' : 'Mostrar menú' ?>"><i class="fas <?= $toggleIcon ?>"></i></button>
         <a class="navbar-brand" href="#">
           <i class="fas fa-tachometer-alt me-2"></i><?= htmlspecialchars($pageTitle) ?>

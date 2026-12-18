@@ -54,7 +54,7 @@ if ($gestionActiva !== null) {
 
 $conexion->close();
 
-pagina('cliente/pages/admin/DashboardColegio.php', [
+pagina('cliente/pages/admin/Dashboard.php', [
     'datos'         => $datos,
     'gestionActiva' => $gestionActiva,
     'trimestres'    => $trimestres,
