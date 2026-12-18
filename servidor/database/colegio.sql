@@ -222,3 +222,25 @@ CREATE TABLE usuarios (
 ) ENGINE=InnoDB;
 
 -- ==========================================================
+
+-- ==========================================================
+-- 8. AUDITORÍA DE TABLAS COLEGIO (triggers)
+-- ==========================================================
+-- Cada INSERT/UPDATE/DELETE en las tablas del sistema escolar
+-- genera un registro en auditoria_colegio. El usuario se toma
+-- de la variable de sesión @auditor_usuario (la fija
+-- conectar() con el CI del usuario en sesión).
+
+CREATE TABLE IF NOT EXISTS auditoria_colegio (
+    id_auditoria BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    tabla VARCHAR(64) NOT NULL,
+    accion ENUM('INSERT', 'UPDATE', 'DELETE') NOT NULL,
+    id_registro VARCHAR(128) NOT NULL,
+    datos_antes JSON NULL,
+    datos_despues JSON NULL,
+    usuario VARCHAR(120) NULL,
+    fecha TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_auditoria_tabla (tabla, fecha),
+    INDEX idx_auditoria_accion (accion, fecha),
+    INDEX idx_auditoria_fecha (fecha)
+) ENGINE=InnoDB;
