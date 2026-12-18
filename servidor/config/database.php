@@ -15,6 +15,22 @@ function conectar(): mysqli
             (int) env('DB_PORT', 3306)
         );
         $conexion->set_charset('utf8mb4');
+
+        // Usuario de sesión para los triggers de auditoría (auditoria_colegio).
+        $usuarioAuditoria = 'sistema';
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            $usuarioAuditoria = (string) (
+                $_SESSION['colegio']['ci']
+                ?? $_SESSION['usuario']
+                ?? 'sistema'
+            );
+        }
+        $conexion->query(
+            "SET @auditor_usuario = '"
+            . $conexion->real_escape_string($usuarioAuditoria)
+            . "'"
+        );
+        
         return $conexion;
     } catch (mysqli_sql_exception $e) {
         error_log(

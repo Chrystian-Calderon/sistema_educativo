@@ -1,7 +1,10 @@
 <?php
 
+require_once appPath('servidor/helpers/auth.php');
+
 function renderSidebar(): void {
     $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/',PHP_URL_PATH);
+    $esDocente = rolColegio() === 'DOCENTE';
 ?>
 <nav id="sidebar" aria-label="Sidebar">
     <!-- HEADER -->
@@ -19,6 +22,27 @@ function renderSidebar(): void {
         </div>
     </div>
     <ul class="list-unstyled components">
+    <?php if ($esDocente): ?>
+        <!-- ================= PORTAL DOCENTE ================= -->
+        <li>
+            <a href="<?= url('/docente') ?>">
+                <i class="fas fa-chalkboard-teacher me-2"></i>
+                Mi Panel
+            </a>
+        </li>
+        <li>
+            <a href="<?= url('/docente/criterios') ?>">
+                <i class="fas fa-list-ol me-2"></i>
+                Criterios de Evaluación
+            </a>
+        </li>
+        <li>
+            <a href="<?= url('/docente/notas') ?>">
+                <i class="fas fa-pen-square me-2"></i>
+                Registro de Notas
+            </a>
+        </li>
+    <?php else: ?>
         <!-- ================= DASHBOARD ================= -->
         <li>
             <a href="<?= url('/dashboard') ?>">
@@ -26,14 +50,7 @@ function renderSidebar(): void {
                 Dashboard
             </a>
         </li>
-        <!-- ================= PÁGINA DE INICIO ================= -->
-        <li>
-            <a href="<?= url('/inicio') ?>" target="_blank">
-                <i class="fas fa-home me-2"></i>
-                Página de Inicio
-            </a>
-        </li>
-        <!-- ================= GESTIÓN ================= -->
+        <!-- ================= ESTRUCTURA ACADÉMICA ================= -->
         <li class="has-submenu">
             <div
                 class="submenu-toggle"
@@ -41,50 +58,38 @@ function renderSidebar(): void {
             >
                 <span>
                     <i class="fas fa-layer-group me-2"></i>
-                    Gestión
+                    Estructura Académica
                 </span>
                 <i class="fas fa-chevron-right rotate-icon"></i>
             </div>
             <ul class="submenu list-unstyled">
                 <li>
-                    <a href="<?= url('/eventos') ?>">
-                        <i class="fas fa-calendar-alt me-2"></i>
-                        Eventos
+                    <a href="<?= url('/gestiones') ?>">
+                        <i class="fas fa-calendar me-2"></i>
+                        Gestiones
                     </a>
                 </li>
                 <li>
-                    <a href="<?= url('/actividades') ?>">
-                        <i class="fas fa-tasks me-2"></i>
-                        Actividades
-                    </a>
-                </li>
-                <!-- <li>
-                    <a href="<?= url('/participantes') ?>">
-                        <i class="fas fa-users me-2"></i>
-                        Participantes
-                    </a>
-                </li> -->
-                <li>
-                    <a href="<?= url('/inscripcion') ?>">
-                        <i class="fas fa-clipboard-list me-2"></i>
-                        Inscripciones
+                    <a href="<?= url('/niveles') ?>">
+                        <i class="fas fa-sitemap me-2"></i>
+                        Niveles
                     </a>
                 </li>
                 <li>
-                    <a href="<?= url('/asistencias') ?>">
-                        <i class="fas fa-user-check me-2"></i>
-                        Asistencias
+                    <a href="<?= url('/grados') ?>">
+                        <i class="fas fa-sort-numeric-up me-2"></i>
+                        Grados
                     </a>
                 </li>
-                <!-- <li>
-                    <a href="<?= url('/pagos') ?>">
-                        <i class="fas fa-credit-card me-2"></i>
-                        Pagos
+                <li>
+                    <a href="<?= url('/cursos') ?>">
+                        <i class="fas fa-chalkboard me-2"></i>
+                        Cursos Paralelos
                     </a>
-                </li> -->
+                </li>
             </ul>
         </li>
-        <!-- ================= PERSONAS Y USUARIOS ================= -->
+        <!-- ================= PADRÓN ESTUDIANTIL ================= -->
         <li class="has-submenu">
             <div
                 class="submenu-toggle"
@@ -92,143 +97,71 @@ function renderSidebar(): void {
             >
                 <span>
                     <i class="fas fa-users me-2"></i>
-                    Personas y Usuarios
+                    Padrón Estudiantil
                 </span>
                 <i class="fas fa-chevron-right rotate-icon"></i>
             </div>
             <ul class="submenu list-unstyled">
                 <li>
-                    <a href="<?= url('/personas') ?>">
-                        <i class="fas fa-id-card me-2"></i>
-                        Personas
+                    <a href="<?= url('/estudiantes') ?>">
+                        <i class="fas fa-user-graduate me-2"></i>
+                        Estudiantes
                     </a>
                 </li>
                 <li>
-                    <a href="<?= url('/roles') ?>">
-                        <i class="fas fa-user-cog me-2"></i>
-                        Roles del Sistema
-                    </a>
-                </li>
-                <li>
-                    <a href="<?= url('/universidades') ?>">
-                        <i class="fas fa-university me-2"></i>
-                        Universidades
+                    <a href="<?= url('/tutores') ?>">
+                        <i class="fas fa-user-friends me-2"></i>
+                        Tutores
                     </a>
                 </li>
             </ul>
         </li>
-        <!-- ================= PANELES ================= -->
-        <li class="has-submenu">
-            <div
-                class="submenu-toggle"
-                aria-expanded="false"
-            >
-                <span>
-                    <i class="fas fa-table me-2"></i>
-                    Paneles
-                </span>
-                <i class="fas fa-chevron-right rotate-icon"></i>
-            </div>
-            <ul class="submenu list-unstyled">
-                <li>
-                    <a href="<?= url('/panel-eventos') ?>">
-                        <i class="fas fa-calendar-check me-2"></i>
-                        Panel de Eventos
-                    </a>
-                </li>
-                <li>
-                    <a href="<?= url('/panel-actividades') ?>">
-                        <i class="fas fa-tasks me-2"></i>
-                        Panel de Actividades
-                    </a>
-                </li>
-                <li>
-                    <a href="<?= url('/panel-carousel') ?>">
-                        <i class="fas fa-images me-2"></i>
-                        Carrusel
-                    </a>
-                </li>
-            </ul>
-        </li>
-        <!-- ================= REPORTES ================= -->
-        <li class="has-submenu">
-            <div
-                class="submenu-toggle"
-                aria-expanded="false"
-            >
-                <span>
-                    <i class="fas fa-chart-pie me-2"></i>
-                    Reportes
-                </span>
-                <i class="fas fa-chevron-right rotate-icon"></i>
-            </div>
-            <ul class="submenu list-unstyled">
-                <li>
-                    <a href="<?= url('/reportes/eventos') ?>">
-                        <i class="fas fa-calendar-days me-2"></i>
-                        Reporte de Eventos
-                    </a>
-                </li>
-                <li>
-                    <a href="<?= url('/reportes/actividades') ?>">
-                        <i class="fas fa-clipboard-list me-2"></i>
-                        Reporte de Actividades
-                    </a>
-                </li>
-                <li>
-                    <a href="<?= url('/reportes/participantes') ?>">
-                        <i class="fas fa-users-viewfinder me-2"></i>
-                        Reporte de Participantes
-                    </a>
-                </li>
-                <li>
-                    <a href="<?= url('/reportes/asistencias') ?>">
-                        <i class="fas fa-square-check me-2"></i>
-                        Reporte de Asistencias
-                    </a>
-                </li>
-                <li>
-                    <a href="<?= url('/reportes/pagos') ?>">
-                        <i class="fas fa-file-invoice-dollar me-2"></i>
-                        Reporte de Pagos
-                    </a>
-                </li>
-            </ul>
-        </li>
-        <!-- ================= AYUDA ================= -->
+        <!-- ================= MATRÍCULAS ================= -->
         <li>
-            <a href="<?= url('/ayuda') ?>">
-                <i class="fas fa-question-circle me-2"></i>
-                Ayuda
+            <a href="<?= url('/matriculas') ?>">
+                <i class="fas fa-clipboard-list me-2"></i>
+                Matrículas
             </a>
         </li>
-        <!-- ================= SUGERENCIAS Y CONTACTO ================= -->
+        <!-- ================= PLANTEL DOCENTE ================= -->
         <li class="has-submenu">
             <div
                 class="submenu-toggle"
                 aria-expanded="false"
             >
                 <span>
-                    <i class="fas fa-comments me-2"></i>
-                    Sugerencias y Contacto
-                    <span class="badge-notification" id="badgeSugerencias" style="display: none;"></span>
+                    <i class="fas fa-chalkboard-teacher me-2"></i>
+                    Plantel Docente
                 </span>
                 <i class="fas fa-chevron-right rotate-icon"></i>
             </div>
             <ul class="submenu list-unstyled">
                 <li>
-                    <a href="<?= url('/sugerencias') ?>">
-                        <i class="fas fa-lightbulb me-2"></i>
-                        Sugerencias
+                    <a href="<?= url('/docentes') ?>">
+                        <i class="fas fa-user-tie me-2"></i>
+                        Docentes
                     </a>
                 </li>
                 <li>
-                    <a href="<?= url('/contacto-admin') ?>">
-                        <i class="fas fa-envelope me-2"></i>
-                        Mensajes de Contacto
+                    <a href="<?= url('/materias') ?>">
+                        <i class="fas fa-book me-2"></i>
+                        Materias
+                    </a>
+                </li>
+                <li>
+                    <a href="<?= url('/asignaciones') ?>">
+                        <i class="fas fa-tasks me-2"></i>
+                        Asignaciones
                     </a>
                 </li>
             </ul>
+        </li>
+        <!-- ================= EVALUACIÓN ================= -->
+        <li>
+            <a href="<?= url('/notas') ?>">
+                <i class="fas fa-star me-2"></i>
+                Notas Trimestrales
+            </a>
         </li>
         <!-- ================= SEPARADOR ================= -->
         <li class="sidebar-divider"></li>
@@ -239,13 +172,16 @@ function renderSidebar(): void {
                 Auditoría
             </a>
         </li>
+    <?php endif; ?>
     </ul>
     <!-- ================= FOOTER ================= -->
     <div class="sidebar-footer">
         <div class="d-flex align-items-center">
             <?php
-            $nombreUsuario = $_SESSION['usuario'] ?? 'Usuario';
-            $correoUsuario = $_SESSION['correo'] ?? '';
+            $sesionColegio = $_SESSION['colegio'] ?? null;
+            $nombreUsuario = $sesionColegio['nombres'] ?? ($_SESSION['usuario'] ?? 'Usuario');
+            $correoUsuario = $sesionColegio['correo'] ?? ($_SESSION['correo'] ?? '');
+            $rolUsuario = $sesionColegio['rol'] ?? '';
             $iniciales = '';
             $partes = explode(' ', $nombreUsuario);
             foreach ($partes as $p) {
@@ -256,14 +192,16 @@ function renderSidebar(): void {
             <div class="sidebar-avatar"><?= htmlspecialchars($iniciales) ?></div>
             <div class="ms-3 overflow-hidden">
                 <h6 class="mb-0 text-truncate"><?= htmlspecialchars($nombreUsuario) ?></h6>
-                <small class="small-muted text-truncate d-block"><?= htmlspecialchars($correoUsuario) ?></small>
+                <small class="small-muted text-truncate d-block">
+                    <?= htmlspecialchars($rolUsuario !== '' ? $rolUsuario : $correoUsuario) ?>
+                </small>
             </div>
         </div>
-        <!-- <form action="<?= url('/logout-admin') ?>" method="POST" class="m-0">
-          <button type="submit" class="sidebar-logout mt-3">
-            <i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión
-          </button>
-        </form> -->
+        <form action="<?= url('/logout-colegio') ?>" method="POST" class="m-0" id="formLogoutColegio">
+            <button type="submit" class="sidebar-logout mt-3">
+                <i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión
+            </button>
+        </form>
     </div>
 </nav>
 
@@ -387,23 +325,22 @@ function renderSidebar(): void {
         );
     }
 
-    // ================= BADGE SUGERENCIAS =================
-    function actualizarBadgeSugerencias() {
-        fetch('<?= url('/sugerencias/contador') ?>')
-            .then(function(r) { return r.json(); })
-            .then(function(res) {
-                if (res.success && res.data.total > 0) {
-                    var badge = document.getElementById('badgeSugerencias');
-                    if (badge) {
-                        badge.textContent = res.data.total;
-                        badge.style.display = 'inline';
-                    }
-                }
-            })
-            .catch(function() {});
+    // ================= LOGOUT COLEGIO =================
+    var formLogout = document.getElementById('formLogoutColegio');
+    if (formLogout) {
+        formLogout.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            try {
+                await fetch(formLogout.action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+            } catch (err) {
+                // ignore — redirect anyway
+            }
+            window.location.href = '<?= url('/login-colegio') ?>';
+        });
     }
-    actualizarBadgeSugerencias();
-    setInterval(actualizarBadgeSugerencias, 30000);
 })();
 </script>
 <?php

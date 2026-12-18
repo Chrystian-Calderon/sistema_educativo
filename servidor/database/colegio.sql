@@ -221,11 +221,6 @@ CREATE TABLE usuarios (
     FOREIGN KEY (id_docente) REFERENCES docentes(id_docente) ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- Usuario administrador por defecto: CI "admin" / contraseña "Admin123!"
-INSERT INTO usuarios (ci, nombres, correo, password_hash, rol, estado) VALUES
-('admin', 'Administrador del Sistema', 'admin@colegio.edu.bo',
- '$2y$10$nXrU81JcLYs0piqBOZK27ejYTDfIxPGFVF2VmsyzHMc2pGC7/WnRe',
- 'ADMIN', 'ACTIVO');
 -- ==========================================================
 
 -- ==========================================================
@@ -236,7 +231,7 @@ INSERT INTO usuarios (ci, nombres, correo, password_hash, rol, estado) VALUES
 -- Cada INSERT/UPDATE/DELETE en las tablas del sistema escolar
 -- genera un registro en auditoria_colegio. El usuario se toma
 -- de la variable de sesión @auditor_usuario (la fija
--- conectarColegio() con el CI del usuario en sesión).
+-- conectar() con el CI del usuario en sesión).
 
 CREATE TABLE IF NOT EXISTS auditoria_colegio (
     id_auditoria BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -514,13 +509,13 @@ DROP TRIGGER IF EXISTS `aud_usuarios_ad`;
 
 CREATE TRIGGER `aud_usuarios_ai` AFTER INSERT ON `usuarios` FOR EACH ROW
     INSERT INTO auditoria_colegio (tabla, accion, id_registro, datos_despues, usuario)
-    VALUES ('usuarios', 'INSERT', CONCAT_WS('-', NEW.`id_usuario`), JSON_OBJECT('id_usuario', NEW.`id_usuario`, 'ci', NEW.`ci`, 'nombres', NEW.`nombres`, 'correo', NEW.`correo`, 'password_hash', NEW.`password_hash`, 'rol', NEW.`rol`, 'id_docente', NEW.`id_docente`, 'estado', NEW.`estado`, 'ultimo_acceso', NEW.`ultimo_acceso`, 'fecha_registro', NEW.`fecha_registro`), @auditor_usuario);
+    VALUES ('usuarios', 'INSERT', CONCAT_WS('-', NEW.`id_usuario`), JSON_OBJECT('id_usuario', NEW.`id_usuario`, 'ci', NEW.`ci`, 'nombres', NEW.`nombres`, 'correo', NEW.`correo`, 'rol', NEW.`rol`, 'id_docente', NEW.`id_docente`, 'estado', NEW.`estado`, 'ultimo_acceso', NEW.`ultimo_acceso`, 'fecha_registro', NEW.`fecha_registro`), @auditor_usuario);
 
 CREATE TRIGGER `aud_usuarios_au` AFTER UPDATE ON `usuarios` FOR EACH ROW
     INSERT INTO auditoria_colegio (tabla, accion, id_registro, datos_antes, datos_despues, usuario)
-    VALUES ('usuarios', 'UPDATE', CONCAT_WS('-', NEW.`id_usuario`), JSON_OBJECT('id_usuario', OLD.`id_usuario`, 'ci', OLD.`ci`, 'nombres', OLD.`nombres`, 'correo', OLD.`correo`, 'password_hash', OLD.`password_hash`, 'rol', OLD.`rol`, 'id_docente', OLD.`id_docente`, 'estado', OLD.`estado`, 'ultimo_acceso', OLD.`ultimo_acceso`, 'fecha_registro', OLD.`fecha_registro`), JSON_OBJECT('id_usuario', NEW.`id_usuario`, 'ci', NEW.`ci`, 'nombres', NEW.`nombres`, 'correo', NEW.`correo`, 'password_hash', NEW.`password_hash`, 'rol', NEW.`rol`, 'id_docente', NEW.`id_docente`, 'estado', NEW.`estado`, 'ultimo_acceso', NEW.`ultimo_acceso`, 'fecha_registro', NEW.`fecha_registro`), @auditor_usuario);
+    VALUES ('usuarios', 'UPDATE', CONCAT_WS('-', NEW.`id_usuario`), JSON_OBJECT('id_usuario', OLD.`id_usuario`, 'ci', OLD.`ci`, 'nombres', OLD.`nombres`, 'correo', OLD.`correo`, 'rol', OLD.`rol`, 'id_docente', OLD.`id_docente`, 'estado', OLD.`estado`, 'ultimo_acceso', OLD.`ultimo_acceso`, 'fecha_registro', OLD.`fecha_registro`), JSON_OBJECT('id_usuario', NEW.`id_usuario`, 'ci', NEW.`ci`, 'nombres', NEW.`nombres`, 'correo', NEW.`correo`, 'rol', NEW.`rol`, 'id_docente', NEW.`id_docente`, 'estado', NEW.`estado`, 'ultimo_acceso', NEW.`ultimo_acceso`, 'fecha_registro', NEW.`fecha_registro`), @auditor_usuario);
 
 CREATE TRIGGER `aud_usuarios_ad` AFTER DELETE ON `usuarios` FOR EACH ROW
     INSERT INTO auditoria_colegio (tabla, accion, id_registro, datos_antes, usuario)
-    VALUES ('usuarios', 'DELETE', CONCAT_WS('-', OLD.`id_usuario`), JSON_OBJECT('id_usuario', OLD.`id_usuario`, 'ci', OLD.`ci`, 'nombres', OLD.`nombres`, 'correo', OLD.`correo`, 'password_hash', OLD.`password_hash`, 'rol', OLD.`rol`, 'id_docente', OLD.`id_docente`, 'estado', OLD.`estado`, 'ultimo_acceso', OLD.`ultimo_acceso`, 'fecha_registro', OLD.`fecha_registro`), @auditor_usuario);
+    VALUES ('usuarios', 'DELETE', CONCAT_WS('-', OLD.`id_usuario`), JSON_OBJECT('id_usuario', OLD.`id_usuario`, 'ci', OLD.`ci`, 'nombres', OLD.`nombres`, 'correo', OLD.`correo`, 'rol', OLD.`rol`, 'id_docente', OLD.`id_docente`, 'estado', OLD.`estado`, 'ultimo_acceso', OLD.`ultimo_acceso`, 'fecha_registro', OLD.`fecha_registro`), @auditor_usuario);
 

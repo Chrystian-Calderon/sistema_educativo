@@ -1,0 +1,202 @@
+/* ==========================================
+   COLEGIO ADMIN - Listados, formularios, detalles
+   ========================================== */
+
+.colegio-page {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.colegio-page .page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.colegio-page .page-head h3 {
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+  color: #2d3748;
+  margin: 0;
+}
+
+.colegio-page .page-head p {
+  color: #718096;
+  margin: 2px 0 0;
+}
+
+/* Tabla */
+.colegio-page .table thead th {
+  background-color: #1e3c72;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.colegio-page .table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.colegio-page .table tbody tr:hover {
+  background-color: rgba(42, 82, 152, 0.06);
+}
+
+.colegio-page .table td {
+  vertical-align: middle;
+}
+
+/* Formulario */
+.colegio-page .form-label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #2d3748;
+}
+
+.colegio-page .required-star {
+  color: #fc8181;
+  font-weight: 600;
+}
+
+.colegio-page .form-control,
+.colegio-page .form-select {
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: #f7fafc;
+  color: #2d3748;
+}
+
+.colegio-page .form-control:focus,
+.colegio-page .form-select:focus {
+  border-color: #2a5298;
+  box-shadow: 0 0 0 4px rgba(42, 82, 152, 0.15);
+  background: #ffffff;
+}
+
+.colegio-page textarea.form-control {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.colegio-page .section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 18px;
+  padding-left: 12px;
+  border-left: 4px solid #2a5298;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.3px;
+}
+
+.colegio-page .section-title i {
+  color: #2a5298;
+}
+
+/* Botones */
+.colegio-page .btn-group-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding-top: 10px;
+}
+
+/* Filtros */
+.colegio-page .filtros-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.colegio-page .filtros-bar .form-control,
+.colegio-page .filtros-bar .form-select {
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f7fafc;
+}
+
+.colegio-page .filtros-bar .form-control:focus,
+.colegio-page .filtros-bar .form-select:focus {
+  border-color: #2a5298;
+  background: #ffffff;
+}
+
+/* Paginación */
+.colegio-page .pagination .page-link {
+  border-radius: 8px;
+  margin: 0 2px;
+  color: #1e3c72;
+  border: 1px solid #e2e8f0;
+  font-weight: 500;
+}
+
+.colegio-page .pagination .page-item.active .page-link {
+  background: #1e3c72;
+  border-color: transparent;
+  color: #fff;
+}
+
+.colegio-page .pagination .page-item.disabled .page-link {
+  color: #a0aec0;
+  background: #f7fafc;
+}
+
+/* Tarjeta de detalle */
+.colegio-page .detalle-valor {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.colegio-page .detalle-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #718096;
+  margin-bottom: 2px;
+}
+
+/* Estados (badges) */
+.badge-estado-gestion-PLANIFICACION { background-color: #718096; }
+.badge-estado-gestion-ACTIVA { background-color: #2f855a; }
+.badge-estado-gestion-CERRADA { background-color: #c53030; }
+.badge-estado-trimestre-ABIERTO { background-color: #2f855a; }
+.badge-estado-trimestre-CERRADO { background-color: #c53030; }
+.badge-tipo-ingreso-NUEVO { background-color: #2b6cb0; }
+.badge-tipo-ingreso-ANTIGUO { background-color: #b7791f; }
+.badge-tipo-ingreso-TRASLADO { background-color: #6b46c1; }
+.badge-matricula-INSCRITO { background-color: #2b6cb0; }
+.badge-matricula-APROBADO { background-color: #2f855a; }
+.badge-matricula-REPROBADO { background-color: #c53030; }
+.badge-matricula-ABANDONO { background-color: #718096; }
+.badge-nota-BORRADOR { background-color: #b7791f; }
+.badge-nota-PUBLICADA { background-color: #2f855a; }
+.badge-estudiante-ACTIVO { background-color: #2f855a; }
+.badge-estudiante-RETIRADO { background-color: #c53030; }
+.badge-estudiante-GRADUADO { background-color: #2b6cb0; }
+.badge-estudiante-SUSPENDIDO { background-color: #b7791f; }
+.badge-rol-ADMIN { background-color: #6b46c1; }
+.badge-rol-SECRETARIA { background-color: #2b6cb0; }
+.badge-rol-DOCENTE { background-color: #2f855a; }
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .colegio-page .btn-group-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .colegio-page .btn-group-actions .btn {
+    width: 100%;
+  }
+}
